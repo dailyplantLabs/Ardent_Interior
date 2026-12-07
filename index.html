@@ -1190,10 +1190,10 @@
         </a>
     </div>
 
-    <!-- PORTFOLIO DETAIL MODAL (3D View <-> 2D CAD View) -->
-    <div id="portfolioModal" class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-[12px] max-w-4xl w-full border border-hairline shadow-2xl overflow-hidden my-8 text-ink">
-            <div class="flex items-center justify-between px-6 py-4 bg-stonebg border-b border-hairline">
+    <!-- PORTFOLIO DETAIL MODAL (3D View <-> 2D CAD View, Sticky Header + Inner Scroll for Mobile) -->
+    <div id="portfolioModal" onclick="if (event.target === this) closePortfolioModal()" class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-[12px] max-w-4xl w-full max-h-[calc(100dvh-24px)] sm:max-h-[90dvh] border border-hairline shadow-2xl overflow-hidden flex flex-col text-ink">
+            <div class="shrink-0 flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 bg-stonebg border-b border-hairline">
                 <div class="flex items-center gap-2.5">
                     <span id="modalCategoryBadge" class="text-xs font-bold px-3 py-1 rounded-[4px] bg-white border border-hairline">카테고리</span>
                     <span id="modalAreaBadge" class="text-xs font-semibold text-muted">00평형</span>
@@ -1203,7 +1203,7 @@
                 </button>
             </div>
 
-            <div class="p-6 sm:p-8 space-y-5">
+            <div id="portfolioModalBody" class="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold">프로젝트 타이틀</h3>
@@ -1495,6 +1495,8 @@
                 showToast('프로젝트 사양 연동 완료', `[${p.title}] 구성이 자동 견적기에 입력되었습니다.`);
             };
             document.getElementById('portfolioModal').classList.remove('hidden');
+            document.getElementById('portfolioModalBody').scrollTop = 0;
+            document.body.style.overflow = 'hidden';
         }
 
         function switchModalView(mode) {
@@ -1512,7 +1514,15 @@
                 b3d.className = 'px-4 py-2 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition';
             }
         }
-        function closePortfolioModal() { document.getElementById('portfolioModal').classList.add('hidden'); }
+        function closePortfolioModal() {
+            document.getElementById('portfolioModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('portfolioModal').classList.contains('hidden')) {
+                closePortfolioModal();
+            }
+        });
 
         // 4. Live Quote Calculator
         function adjustCount(id, delta) {
