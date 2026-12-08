@@ -43,7 +43,15 @@
             background-color: #FFFFFF;
             color: #111111;
             font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            word-break: keep-all;
+            overflow-wrap: break-word;
             -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            text-wrap: balance;
+        }
+        p, dd, dt, li, label, summary {
+            text-wrap: pretty;
         }
         .font-mono-num {
             font-family: "IBM Plex Mono", monospace;

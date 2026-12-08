@@ -43,7 +43,15 @@
             background-color: #FFFFFF;
             color: #111111;
             font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            word-break: keep-all;
+            overflow-wrap: break-word;
             -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            text-wrap: balance;
+        }
+        p, dd, dt, li, label, summary {
+            text-wrap: pretty;
         }
         .font-mono-num {
             font-family: "IBM Plex Mono", monospace;
@@ -201,9 +209,12 @@
                             공간의 설계 의도를 정밀한 CAD 도면과<br class="hidden sm:inline"> SketchUp 3D 모델링으로 구체화합니다
                         </h1>
                     </div>
-                    <div class="lg:col-span-4">
-                        <p class="text-[14px] sm:text-[15px] leading-[1.7] text-studio-gray">
-                            아르덴트(ARDENT)는 인테리어 현장 시공을 직접 수행하지 않는 2D CAD 도면 작성 및 SketchUp 3D 시각화 외주 전문 스튜디오입니다. 평수 기준의 투명한 단가로 시공자와 디자이너가 바로 활용할 수 있는 설계 데이터를 납품합니다.
+                    <div class="lg:col-span-4 space-y-2.5 text-[14px] sm:text-[15px] leading-[1.7] text-studio-gray">
+                        <p>
+                            아르덴트(ARDENT)는 인테리어 현장 시공을 직접 수행하지 않는 2D CAD 도면 작성 및 SketchUp 3D 시각화 외주 전문 스튜디오입니다.
+                        </p>
+                        <p>
+                            평수 기준의 투명한 단가로 시공자와 디자이너가 바로 활용할 수 있는 설계 데이터를 납품합니다.
                         </p>
                     </div>
                 </div>
@@ -217,7 +228,7 @@
                             <div class="font-mono-num text-[11px] text-studio-gray tracking-[0.04em]">01 / SPECIALTY</div>
                             <h2 class="text-[17px] font-semibold text-studio-ink mt-1">2D CAD 도면 · 3D 모델링 외주 전문</h2>
                             <p class="text-[13.5px] leading-[1.65] text-studio-gray mt-2">
-                                평면도·입면도·천장도·전기설비 상세도부터 스케치업 3D 모델링 및 고해상도 렌더링 10컷까지 일관된 기준으로 제작합니다. <span class="text-studio-ink font-medium">(현장 시공 별도)</span>
+                                평면도·입면도·천장도·전기설비 상세도부터 스케치업 3D 모델링 및 고해상도 렌더링 10컷까지 일관된 기준으로 제작합니다. <span class="text-studio-ink font-medium whitespace-nowrap">(현장 시공 별도)</span>
                             </p>
                         </div>
                     </div>
