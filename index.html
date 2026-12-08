@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARDENT INTERIOR DESIGN | 인테리어 설계 · CAD 도면 · 3D 모델링</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23ffffff' stroke='%2317191c' stroke-width='2'/><g transform='translate(7, 8) scale(0.62)'><line x1='36.8' y1='8.2' x2='17.2' y2='47.5' stroke='%2317191c' stroke-width='2.1' stroke-linecap='round'/><path d='M10.5 61.5 C18.5 50.5, 30.5 39.2, 46.5 38.8' stroke='%2317191c' stroke-width='2.1' fill='none' stroke-linecap='round'/><path d='M36.5 7.2 L38.0 8.2 L57.8 60.2 L54.0 61.6 L35.2 11.4 Z' fill='%2317191c'/><path d='M48.2 21.8 C60.5 21.6, 69.8 30.0, 69.8 42.2 C69.8 53.4, 62.6 60.6, 51.2 62.2 L51.2 61.3 C59.6 59.6, 65.8 52.8, 65.8 42.2 C65.8 30.8, 58.2 22.8, 48.2 22.6 Z' fill='%2317191c'/></g></svg>">
+    <title>ARDENT INTERIOR DESIGN | 2D CAD 도면 · SketchUp 3D 모델링 설계 스튜디오</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23FAF9F6' stroke='%237C6A58' stroke-width='1.8'/><g transform='translate(7, 8) scale(0.62)'><line x1='36.8' y1='8.2' x2='17.2' y2='47.5' stroke='%23252726' stroke-width='2.1' stroke-linecap='round'/><path d='M10.5 61.5 C18.5 50.5, 30.5 39.2, 46.5 38.8' stroke='%23252726' stroke-width='2.1' fill='none' stroke-linecap='round'/><path d='M36.5 7.2 L38.0 8.2 L57.8 60.2 L54.0 61.6 L35.2 11.4 Z' fill='%23252726'/><path d='M48.2 21.8 C60.5 21.6, 69.8 30.0, 69.8 42.2 C69.8 53.4, 62.6 60.6, 51.2 62.2 L51.2 61.3 C59.6 59.6, 65.8 52.8, 65.8 42.2 C65.8 30.8, 58.2 22.8, 48.2 22.6 Z' fill='%23252726'/></g></svg>">
 
-    <!-- Pretendard v1.3.9 matching livartuiwang.com -->
+    <!-- Fonts: Pretendard (OFL) + Cormorant Garamond (OFL) -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -16,22 +19,17 @@
             theme: {
                 extend: {
                     colors: {
-                        ink: '#17191c',
-                        ink2: '#3b4048',
-                        muted: '#6b7078',
-                        eyebrow: '#8a8880',
-                        stonebg: '#f6f5f2',
-                        circlebg: '#f4f3ef',
-                        hairline: '#e7e5e0',
-                        outline: '#d5d3cd',
-                        track: '#dedbd3',
-                        darkband: '#17191c',
-                        darkinput: '#22252a',
-                        darkborder: '#3a3e44',
-                        footerbg: '#121416'
+                        paper: '#FAF9F6',
+                        limestone: '#F1EFEA',
+                        graphite: '#252726',
+                        slateink: '#5A5854',
+                        bronze: '#7C6A58',
+                        bronzeDark: '#615243',
+                        hairline: '#E3DFD7'
                     },
                     fontFamily: {
-                        sans: ['Pretendard', '-apple-system', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif']
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif']
                     }
                 }
             }
@@ -40,268 +38,98 @@
 
     <style>
         :root {
-            --ink: #17191c;
-            --ink2: #3b4048;
-            --muted: #6b7078;
-            --line: #e7e5e0;
-            --stone: #f6f5f2;
-            --r: 10px;
+            --paper: #FAF9F6;
+            --limestone: #F1EFEA;
+            --graphite: #252726;
+            --slateink: #5A5854;
+            --bronze: #7C6A58;
+            --hairline: #E3DFD7;
         }
 
         html, body {
-            background-color: #ffffff;
-            color: var(--ink);
-            font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--paper);
+            color: var(--graphite);
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 16px;
-            line-height: 1.6;
+            line-height: 1.65;
             word-break: keep-all;
             -webkit-font-smoothing: antialiased;
             overflow-x: clip;
         }
 
         .wrap {
-            max-width: 1240px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 24px;
         }
-        @media (max-width: 860px) {
+        @media (max-width: 768px) {
             .wrap { padding: 0 20px; }
         }
 
-        /* Fixed Monochrome Header (.hd) */
-        .hd {
-            position: fixed;
-            top: 0; left: 0; right: 0;
+        /* Sticky Header (68px) */
+        .ardent-hd {
+            position: sticky;
+            top: 0;
             z-index: 50;
-            height: 76px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            height: 68px;
+            background: rgba(250, 249, 246, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--hairline);
         }
-        .hd.is-scrolled {
-            border-bottom-color: var(--line);
-            box-shadow: 0 6px 24px rgba(23, 25, 28, 0.05);
-        }
-        .hd-in {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            gap: 44px;
-        }
-        .hd-nav {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            height: 100%;
-        }
-        .hd-nav a {
-            display: inline-flex;
-            align-items: center;
-            height: 100%;
-            padding: 0 15px;
-            font-size: 15.5px;
+
+        .nav-link {
+            font-size: 14.5px;
             font-weight: 600;
-            letter-spacing: -0.3px;
-            color: #4b5058;
-            position: relative;
-            white-space: nowrap;
+            color: var(--slateink);
             transition: color 0.2s ease;
-        }
-        .hd-nav a:hover,
-        .hd-nav a.is-active {
-            color: var(--ink);
-            font-weight: 800;
-        }
-        .hd-nav a.is-active::after {
-            content: "";
-            position: absolute;
-            left: 15px;
-            right: 15px;
-            bottom: 0;
-            height: 2px;
-            background: var(--ink);
-        }
-        @media (max-width: 1024px) {
-            .hd-nav { display: none; }
-        }
-        @media (max-width: 860px) {
-            .hd { height: 62px; }
-            .hd-in { gap: 16px; }
-        }
-
-        main {
-            padding-top: 76px;
-        }
-        @media (max-width: 860px) {
-            main { padding-top: 62px; }
-        }
-
-        /* Buttons matching livartuiwang.com 6px radius */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            height: 54px;
-            padding: 0 28px;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
             white-space: nowrap;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
         }
-        .btn:active {
-            transform: scale(0.98);
-        }
-        .btn-dark {
-            background: #17191c;
-            color: #ffffff;
-        }
-        .btn-dark:hover {
-            background: #000000;
-        }
-        .btn-line {
-            background: #ffffff;
-            color: #17191c;
-            border: 1px solid #d5d3cd;
-        }
-        .btn-line:hover {
-            border-color: #17191c;
+        .nav-link:hover,
+        .nav-link.is-active {
+            color: var(--graphite);
         }
 
-        /* Eyebrow & Section Spacing */
-        .eyebrow {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: #8a8880;
-            display: block;
-        }
-        .sec {
-            padding: 104px 0;
-        }
-        .sec-bg {
-            background: var(--stone);
-        }
-        @media (max-width: 860px) {
-            .sec { padding: 68px 0; }
-        }
-
-        /* Quick Menu Circles (.qm) */
-        .qm-ic {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: #f4f3ef;
-            color: #17191c;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 10px;
-            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-        }
-        .qm-item:hover .qm-ic {
-            transform: translateY(-4px);
-            background: #17191c;
-            color: #ffffff;
-        }
-        @media (max-width: 640px) {
-            .qm-ic { width: 54px; height: 54px; }
-        }
-
-        /* 4-Col Editorial Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-        .stat-cell {
-            padding: 40px 28px 36px;
-            border-right: 1px solid var(--line);
-        }
-        .stat-cell:last-child {
-            border-right: none;
-        }
-        @media (max-width: 860px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .stat-cell { padding: 24px 14px; }
-            .stat-cell:nth-child(2n) { border-right: none; }
-            .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
-        }
-
-        /* Before & After Slider Handle */
+        /* Drag Handle */
         .ba-handle-box {
-            width: 50px;
-            height: 50px;
-            border-radius: 8px;
-            background: #ffffff;
-            color: #17191c;
-            box-shadow: 0 8px 24px rgba(23, 25, 28, 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
-
-        /* Process 5-Step Connected Timeline */
-        .flow-wrap {
-            position: relative;
-        }
-        .flow-track {
-            position: absolute;
-            left: 10%;
-            right: 10%;
-            top: 27px;
-            height: 3px;
-            background: #dedbd3;
-            z-index: 0;
-        }
-        .flow-dot {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid #dedbd3;
-            color: #6b7078;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 16px;
-            margin: 0 auto 18px;
-            position: relative;
-            z-index: 1;
-            transition: all 0.25s ease;
-        }
-        .flow-step.is-on .flow-dot,
-        .flow-step:hover .flow-dot {
-            background: #17191c;
-            border-color: #17191c;
-            color: #ffffff;
-            box-shadow: 0 0 0 8px rgba(23, 25, 28, 0.10);
-        }
-        .flow-card {
-            background: #ffffff;
-            border: 1px solid var(--line);
+            width: 48px;
+            height: 48px;
             border-radius: 10px;
-            padding: 24px 18px 26px;
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-        .flow-step.is-on .flow-card,
-        .flow-step:hover .flow-card {
-            border-color: #17191c;
-            box-shadow: 0 18px 40px rgba(23, 25, 28, 0.10);
-        }
-        @media (max-width: 860px) {
-            .flow-track { display: none; }
+            background: #FFFFFF;
+            color: var(--graphite);
+            border: 1px solid var(--hairline);
+            box-shadow: 0 8px 24px rgba(37, 39, 38, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
         }
 
-        /* FAQ Details Plus/Minus Icon */
+        /* Range Slider */
+        input[type=range].ardent-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range].ardent-range::-webkit-slider-runnable-track {
+            background: #E3DFD7;
+            height: 5px;
+            border-radius: 999px;
+        }
+        input[type=range].ardent-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: var(--bronze);
+            height: 17px;
+            width: 17px;
+            border-radius: 50%;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(37, 39, 38, 0.22);
+        }
+
+        /* FAQ Accordion Plus/Minus */
         .faq-item summary {
             list-style: none;
             cursor: pointer;
@@ -311,72 +139,44 @@
         }
         .faq-plus {
             position: relative;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             flex-shrink: 0;
         }
         .faq-plus::before,
         .faq-plus::after {
             content: "";
             position: absolute;
-            background: #17191c;
-            transition: transform 0.22s ease, opacity 0.22s ease;
+            background: var(--graphite);
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
-        .faq-plus::before {
-            left: 0; right: 0; top: 8px; height: 2px;
-        }
-        .faq-plus::after {
-            top: 0; bottom: 0; left: 8px; width: 2px;
-        }
+        .faq-plus::before { left: 0; right: 0; top: 7px; height: 1.5px; }
+        .faq-plus::after { top: 0; bottom: 0; left: 7px; width: 1.5px; }
         details[open] .faq-plus::after {
             transform: rotate(90deg);
             opacity: 0;
         }
 
-        /* Custom Range Slider */
-        input[type=range].lv-range {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type=range].lv-range::-webkit-slider-runnable-track {
-            background: #e7e5e0;
-            height: 5px;
-            border-radius: 999px;
-        }
-        input[type=range].lv-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            margin-top: -6px;
-            background-color: #17191c;
-            height: 17px;
-            width: 17px;
-            border-radius: 50%;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(23, 25, 28, 0.25);
-        }
-
-        /* Mobile Floating Bar (.fab) */
-        .fab {
+        /* Mobile Quick Bar (ARDENT Neutral Palette, No Third-party Brand Colors) */
+        .mobile-fab {
             display: none;
         }
         @media (max-width: 860px) {
-            .fab {
+            .mobile-fab {
                 display: flex;
                 position: fixed;
-                right: 18px;
-                bottom: 18px;
+                right: 16px;
+                bottom: 16px;
                 z-index: 45;
-                gap: 10px;
+                gap: 8px;
             }
-            .ft {
-                padding-bottom: 96px !important;
+            footer {
+                padding-bottom: 88px !important;
             }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-ink selection:text-white">
+<body class="antialiased selection:bg-bronze selection:text-white">
 
     <!-- SHARED SVG SYMBOL: Official ARDENT Didone Calligraphic AD Monogram -->
     <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
@@ -390,336 +190,294 @@
         </defs>
     </svg>
 
-    <!-- FIXED HEADER (.hd) -->
-    <header class="hd" id="siteHeader">
-        <div class="wrap hd-in">
-            <!-- Brand Lockup -->
-            <a href="#about" class="flex items-center gap-2.5 shrink-0">
-                <svg class="w-8 h-7 text-ink" aria-hidden="true"><use href="#ardent-monogram"/></svg>
-                <span class="font-extrabold tracking-[0.14em] text-base text-ink">ARDENT</span>
-                <span class="pl-2.5 ml-0.5 border-l border-outline text-[14.5px] font-extrabold text-ink hidden sm:inline">인테리어 설계 · 3D</span>
+    <!-- HEADER (Original ARDENT Editorial Navigation) -->
+    <header class="ardent-hd" id="siteHeader">
+        <div class="wrap h-full flex items-center justify-between gap-6">
+            <a href="#about" class="flex items-center gap-3 shrink-0">
+                <svg class="w-8 h-7 text-graphite" aria-hidden="true"><use href="#ardent-monogram"/></svg>
+                <div class="leading-none">
+                    <span class="font-display text-[20px] font-semibold tracking-[0.22em] text-graphite block">ARDENT</span>
+                    <span class="text-[9.5px] tracking-[0.18em] text-bronze font-semibold block mt-1">CAD &amp; 3D DESIGN STUDIO</span>
+                </div>
             </a>
 
-            <!-- Desktop Navigation (6 items matching livartuiwang.com) -->
-            <nav class="hd-nav" aria-label="주 메뉴">
-                <a href="#about" class="is-active" data-nav="about">회사소개</a>
-                <a href="#before-after" data-nav="before-after">비포 &amp; 애프터</a>
-                <a href="#portfolio" data-nav="portfolio">포트폴리오</a>
-                <a href="#pricing" data-nav="pricing">단가 · 견적</a>
-                <a href="#process" data-nav="process">진행절차</a>
-                <a href="#faq" data-nav="faq">FAQ</a>
+            <nav class="hidden lg:flex items-center gap-7" aria-label="주 메뉴">
+                <a href="#about" class="nav-link is-active" data-nav="about">회사소개</a>
+                <a href="#before-after" class="nav-link" data-nav="before-after">비포 &amp; 애프터</a>
+                <a href="#portfolio" class="nav-link" data-nav="portfolio">작업 사례</a>
+                <a href="#pricing" class="nav-link" data-nav="pricing">단가 · 견적</a>
+                <a href="#process" class="nav-link" data-nav="process">진행 절차</a>
+                <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
             </nav>
 
-            <!-- Right Actions -->
-            <div class="ml-auto flex items-center gap-3.5 shrink-0">
-                <button type="button" onclick="copyHandle('@ardent_designer')" class="hidden md:inline-flex text-[14.5px] font-extrabold text-ink hover:opacity-65 transition whitespace-nowrap">
+            <div class="flex items-center gap-3 shrink-0">
+                <button type="button" onclick="copyHandle('@ardent_designer')" class="hidden md:inline-flex text-xs font-semibold text-slateink hover:text-graphite transition whitespace-nowrap">
                     @ardent_designer
                 </button>
-                <a href="#quick-estimate" class="hidden sm:inline-flex items-center justify-center h-[44px] px-5 rounded-[6px] bg-ink hover:bg-black text-white text-[14.5px] font-bold transition whitespace-nowrap">
-                    견적 문의
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-lg bg-graphite hover:bg-bronzeDark text-white text-xs font-semibold transition whitespace-nowrap">
+                    설계 · 3D 문의
                 </a>
-                <button type="button" id="burgerBtn" onclick="toggleMobileMenu()" class="lg:hidden w-[42px] h-[42px] rounded-[6px] bg-[#f1f0ec] flex items-center justify-center text-ink" aria-label="전체 메뉴 열기">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-lg border border-hairline bg-white flex items-center justify-center text-graphite" aria-label="모바일 메뉴 열기">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- MOBILE FULL-SCREEN MENU DRAWER (.hd-m) -->
-    <div id="mobileDrawer" class="fixed inset-0 z-[60] hidden bg-white flex flex-col justify-between p-6">
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobileDrawer" class="fixed inset-0 z-[60] hidden bg-paper flex flex-col justify-between p-6">
         <div class="flex items-center justify-between border-b border-hairline pb-4">
             <div class="flex items-center gap-2.5">
-                <svg class="w-8 h-7 text-ink" aria-hidden="true"><use href="#ardent-monogram"/></svg>
-                <span class="font-extrabold tracking-[0.14em] text-base text-ink">ARDENT</span>
+                <svg class="w-8 h-7 text-graphite" aria-hidden="true"><use href="#ardent-monogram"/></svg>
+                <span class="font-display text-lg font-semibold tracking-[0.2em] text-graphite">ARDENT</span>
             </div>
-            <button type="button" onclick="toggleMobileMenu()" class="w-10 h-10 rounded-[6px] bg-[#f1f0ec] flex items-center justify-center text-ink" aria-label="메뉴 닫기">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+            <button type="button" onclick="toggleMobileMenu()" class="w-10 h-10 rounded-lg border border-hairline bg-white flex items-center justify-center text-graphite" aria-label="모바일 메뉴 닫기">
+                &#10005;
             </button>
         </div>
 
-        <nav class="space-y-4 py-6">
-            <a href="#about" onclick="toggleMobileMenu()" class="flex items-baseline gap-4 text-xl font-extrabold text-ink py-2 border-b border-hairline"><span class="text-xs text-eyebrow">01</span>회사소개</a>
-            <a href="#before-after" onclick="toggleMobileMenu()" class="flex items-baseline gap-4 text-xl font-extrabold text-ink py-2 border-b border-hairline"><span class="text-xs text-eyebrow">02</span>비포 &amp; 애프터</a>
-            <a href="#portfolio" onclick="toggleMobileMenu()" class="flex items-baseline gap-4 text-xl font-extrabold text-ink py-2 border-b border-hairline"><span class="text-xs text-eyebrow">03</span>포트폴리오</a>
-            <a href="#pricing" onclick="toggleMobileMenu()" class="flex items-baseline gap-4 text-xl font-extrabold text-ink py-2 border-b border-hairline"><span class="text-xs text-eyebrow">04</span>단가 · 자동 견적</a>
-            <a href="#process" onclick="toggleMobileMenu()" class="flex items-baseline gap-4 text-xl font-extrabold text-ink py-2 border-b border-hairline"><span class="text-xs text-eyebrow">05</span>진행절차</a>
-            <a href="#faq" onclick="toggleMobileMenu()" class="flex items-baseline gap-4 text-xl font-extrabold text-ink py-2"><span class="text-xs text-eyebrow">06</span>FAQ</a>
+        <nav class="space-y-3 py-6">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 text-lg font-bold text-graphite border-b border-hairline">01 · 회사소개</a>
+            <a href="#before-after" onclick="toggleMobileMenu()" class="block py-2.5 text-lg font-bold text-graphite border-b border-hairline">02 · 비포 &amp; 애프터</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-2.5 text-lg font-bold text-graphite border-b border-hairline">03 · 실제 작업 사례</a>
+            <a href="#pricing" onclick="toggleMobileMenu()" class="block py-2.5 text-lg font-bold text-graphite border-b border-hairline">04 · 공식 단가 · 견적</a>
+            <a href="#process" onclick="toggleMobileMenu()" class="block py-2.5 text-lg font-bold text-graphite border-b border-hairline">05 · 진행 절차</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2.5 text-lg font-bold text-graphite">06 · 자주 묻는 질문</a>
         </nav>
 
         <div class="pt-4 border-t border-hairline flex gap-2.5">
-            <button type="button" onclick="copyHandle('@ardent_designer'); toggleMobileMenu();" class="btn btn-line flex-1 !h-12 text-sm">DM ID 복사</button>
-            <a href="#quick-estimate" onclick="toggleMobileMenu()" class="btn btn-dark flex-1 !h-12 text-sm">견적 문의하기</a>
+            <button type="button" onclick="copyHandle('@ardent_designer'); toggleMobileMenu();" class="flex-1 h-11 rounded-lg border border-hairline bg-white text-xs font-bold text-graphite">DM ID 복사</button>
+            <a href="#contact" onclick="toggleMobileMenu()" class="flex-1 h-11 rounded-lg bg-graphite text-white text-xs font-bold flex items-center justify-center">견적 · 외주 문의</a>
         </div>
     </div>
 
     <main>
 
-        <!-- SECTION 1 (CLIENT REQ): 회사소개 (Replaces reference's top photo slider with ARDENT Intro & Strengths) -->
-        <section id="about" class="bg-white pt-16 sm:pt-20 pb-8">
+        <!-- SECTION 1: 회사소개 (Asymmetric 7:5 ARDENT Studio Editorial Intro) -->
+        <section id="about" class="bg-paper border-b border-hairline py-14 sm:py-20">
             <div class="wrap">
-                <div class="text-center max-w-3xl mx-auto">
-                    <!-- Official Circular Emblem + AD Monogram -->
-                    <div class="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-stonebg border border-hairline mb-6">
-                        <img src="./images/logo-circle.png" alt="ARDENT 공식 원형 로고" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover shrink-0">
-                        <span class="eyebrow !text-[10.5px] sm:!text-[12px] !tracking-[1.6px] sm:!tracking-[2px] !text-ink whitespace-nowrap">ARDENT INTERIOR DESIGN · CAD &amp; 3D</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Left Column (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-limestone border border-hairline">
+                            <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+                            <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-bronzeDark">INTERIOR DESIGN · CAD &amp; 3D OUTSOURCING</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-[42px] lg:text-[46px] font-extrabold tracking-tight leading-[1.24] text-graphite">
+                            인테리어, 디자인을 더하다.<br>
+                            <span class="text-bronze">도면과 3D로 공간을 설계합니다.</span>
+                        </h1>
+
+                        <p class="text-[15.5px] sm:text-[16.5px] text-slateink leading-[1.75] max-w-2xl">
+                            ARDENT는 <strong class="text-graphite font-semibold">AutoCAD 2D 도면 설계 및 SketchUp 3D 모델링 전문 스튜디오</strong>입니다.
+                            인테리어 업체 대표님과 공간 디자이너가 현장 감리와 미팅에 집중하실 수 있도록, 손스케치와 실측 치수만으로도 정확한 도면과 고화질 3D 뷰를 신속히 제작합니다.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#pricing" class="h-12 px-6 rounded-lg bg-graphite hover:bg-bronzeDark text-white text-sm font-semibold inline-flex items-center justify-center transition whitespace-nowrap">
+                                실시간 견적 계산하기
+                            </a>
+                            <a href="#before-after" class="h-12 px-6 rounded-lg bg-white hover:bg-limestone border border-hairline text-graphite text-sm font-semibold inline-flex items-center justify-center transition whitespace-nowrap">
+                                비포 &amp; 애프터 보기
+                            </a>
+                        </div>
+
+                        <!-- 3 Core Metrics (Compact Architectural Strip) -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-hairline">
+                            <div>
+                                <span class="font-display text-2xl sm:text-3xl font-semibold text-graphite block">10,000<span class="font-sans text-xs font-medium text-slateink ml-0.5">원~</span></span>
+                                <span class="text-xs text-slateink mt-0.5 block">캐드 평면도 (30평 기준)</span>
+                            </div>
+                            <div class="border-l border-hairline pl-4">
+                                <span class="font-display text-2xl sm:text-3xl font-semibold text-graphite block">15,000<span class="font-sans text-xs font-medium text-slateink ml-0.5">원/평</span></span>
+                                <span class="text-xs text-slateink mt-0.5 block">SketchUp 3D 모델링</span>
+                            </div>
+                            <div class="border-l border-hairline pl-4">
+                                <span class="font-display text-2xl sm:text-3xl font-semibold text-graphite block">10<span class="font-sans text-xs font-medium text-slateink ml-0.5">컷 이내</span></span>
+                                <span class="text-xs text-slateink mt-0.5 block">원하는 구도 렌더링 제공</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <h1 class="text-[28px] sm:text-[42px] lg:text-[48px] font-extrabold tracking-[-1.6px] leading-[1.24] text-ink">
-                        CAD 도면부터 3D 모델링까지,<br>
-                        공간을 현실로 완성하는 설계 파트너
-                    </h1>
+                    <!-- Right Column (5 Cols): Official Brand Card & Scope Clarity -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm space-y-6">
+                            <div class="flex items-center gap-4">
+                                <img src="./images/logo-circle.png" alt="ARDENT 공식 원형 엠블럼" class="w-16 h-16 rounded-full object-cover border border-hairline shrink-0">
+                                <div>
+                                    <span class="text-xs font-bold text-bronze tracking-wider uppercase block">STUDIO PROFILE</span>
+                                    <h2 class="text-lg font-extrabold text-graphite">ARDENT INTERIOR DESIGN</h2>
+                                    <p class="text-xs text-slateink">Threads / Instagram · @ardent_designer</p>
+                                </div>
+                            </div>
 
-                    <p class="mt-5 text-[15.5px] sm:text-[17px] text-ink2 leading-[1.7] max-w-[620px] mx-auto">
-                        인테리어 업체 대표님과 공간 디자이너를 위한 정밀 AutoCAD 실시설계와 SketchUp 3D 모델링.
-                        머릿속의 평면도를 시공 가능한 도면과 실제와 같은 빛·마감재 뷰로 구현합니다.
-                    </p>
+                            <blockquote class="bg-limestone/75 rounded-xl p-4 text-xs sm:text-[13.5px] text-graphite leading-relaxed border border-hairline">
+                                "평면도 하나가 입체적인 공간으로 바뀌는 과정은 언제 봐도 뿌듯합니다. 설계 외주나 협업이 필요한 대표님들과 좋은 인연으로 함께 작업하고 싶습니다."
+                            </blockquote>
 
-                    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-                        <a href="#pricing" class="btn btn-dark">실시간 견적 계산하기</a>
-                        <a href="#before-after" class="btn btn-line">비포 &amp; 애프터 비교 보기</a>
+                            <div class="space-y-2.5 text-xs text-slateink border-t border-hairline pt-4">
+                                <div class="flex justify-between gap-3">
+                                    <span class="font-semibold text-graphite shrink-0">제공 영역</span>
+                                    <span class="text-right">2D CAD 실시설계 도면 · 3D 모델링</span>
+                                </div>
+                                <div class="flex justify-between gap-3">
+                                    <span class="font-semibold text-graphite shrink-0">업무 성격</span>
+                                    <span class="text-right">설계 및 시각화 외주 전문 (현장 시공 별도)</span>
+                                </div>
+                                <div class="flex justify-between gap-3">
+                                    <span class="font-semibold text-graphite shrink-0">단가 기준</span>
+                                    <span class="text-right">정찰제 기준 (부가세 별도 · 난이도별 협의)</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
-
-                <!-- 4-Column Editorial Stats Band (Exact livartuiwang.com .stats layout) -->
-                <div class="stats-grid mt-12">
-                    <div class="stat-cell">
-                        <div class="flex items-baseline gap-1 flex-nowrap">
-                            <span class="text-[28px] sm:text-[42px] lg:text-[52px] font-extrabold tracking-[-1.8px] lg:tracking-[-2.5px] leading-none text-ink tabular-nums">10,000</span>
-                            <span class="text-[13px] sm:text-[17px] font-bold text-eyebrow whitespace-nowrap">원~</span>
-                        </div>
-                        <h2 class="text-[15px] sm:text-[16.5px] font-extrabold text-ink mt-3">캐드 평면도 정찰제</h2>
-                        <p class="text-[12.5px] sm:text-[13.5px] text-muted mt-1">30평 기준 장당 단가 투명 공개</p>
-                    </div>
-                    <div class="stat-cell">
-                        <div class="flex items-baseline gap-1 flex-nowrap">
-                            <span class="text-[28px] sm:text-[42px] lg:text-[52px] font-extrabold tracking-[-1.8px] lg:tracking-[-2.5px] leading-none text-ink tabular-nums">15,000</span>
-                            <span class="text-[13px] sm:text-[17px] font-bold text-eyebrow whitespace-nowrap">원/평</span>
-                        </div>
-                        <h2 class="text-[15px] sm:text-[16.5px] font-extrabold text-ink mt-3">SketchUp 3D 모델링</h2>
-                        <p class="text-[12.5px] sm:text-[13.5px] text-muted mt-1">원하는 앵글 고화질 10컷 이내</p>
-                    </div>
-                    <div class="stat-cell">
-                        <div class="flex items-baseline gap-1 flex-nowrap">
-                            <span class="text-[28px] sm:text-[42px] lg:text-[52px] font-extrabold tracking-[-1.8px] lg:tracking-[-2.5px] leading-none text-ink tabular-nums">5,000</span>
-                            <span class="text-[13px] sm:text-[17px] font-bold text-eyebrow whitespace-nowrap">원/장</span>
-                        </div>
-                        <h2 class="text-[15px] sm:text-[16.5px] font-extrabold text-ink mt-3">세부 시공 도면 지원</h2>
-                        <p class="text-[12.5px] sm:text-[13.5px] text-muted mt-1">천장 · 전기 · 설비 · 가구 상세도</p>
-                    </div>
-                    <div class="stat-cell">
-                        <div class="flex items-baseline gap-1 flex-nowrap">
-                            <span class="text-[28px] sm:text-[42px] lg:text-[52px] font-extrabold tracking-[-1.8px] lg:tracking-[-2.5px] leading-none text-ink tabular-nums">1:1</span>
-                            <span class="text-[13px] sm:text-[17px] font-bold text-eyebrow whitespace-nowrap">밀착</span>
-                        </div>
-                        <h2 class="text-[15px] sm:text-[16.5px] font-extrabold text-ink mt-3">B2B 외주 전담 소통</h2>
-                        <p class="text-[12.5px] sm:text-[13.5px] text-muted mt-1">손스케치·실측 자료만으로 즉시 착수</p>
-                    </div>
-                </div>
-
-                <!-- Quick Menu Circles (.qm) -->
-                <nav class="pt-10 pb-4 grid grid-cols-3 sm:grid-cols-6 gap-4 max-w-4xl mx-auto text-center" aria-label="빠른 이동">
-                    <a href="#before-after" class="qm-item group block">
-                        <div class="qm-ic">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
-                        </div>
-                        <span class="text-[13px] font-semibold text-ink">거실 3D↔완공</span>
-                    </a>
-                    <a href="#kitchen-compare" class="qm-item group block">
-                        <div class="qm-ic">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
-                        </div>
-                        <span class="text-[13px] font-semibold text-ink">주방 3단비교</span>
-                    </a>
-                    <a href="#portfolio" class="qm-item group block">
-                        <div class="qm-ic">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-                        </div>
-                        <span class="text-[13px] font-semibold text-ink">포트폴리오</span>
-                    </a>
-                    <a href="#pricing" class="qm-item group block">
-                        <div class="qm-ic">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>
-                        </div>
-                        <span class="text-[13px] font-semibold text-ink">단가·자동견적</span>
-                    </a>
-                    <a href="#process" class="qm-item group block">
-                        <div class="qm-ic">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 12h7"/></svg>
-                        </div>
-                        <span class="text-[13px] font-semibold text-ink">진행절차</span>
-                    </a>
-                    <a href="#quick-estimate" class="qm-item group block">
-                        <div class="qm-ic">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        </div>
-                        <span class="text-[13px] font-semibold text-ink">간편 견적문의</span>
-                    </a>
-                </nav>
             </div>
         </section>
 
-        <!-- SECTION 2 (CLIENT REQ): 비포 & 애프터 (Replaces Service section with Type 1 Slider + Type 2 3-Tier Kitchen Stack) -->
-        <section id="before-after" class="sec sec-bg border-t border-hairline">
+        <!-- SECTION 2: 비포 & 애프터 (Type 1 Slider + Type 2 3-Tier Kitchen Stack with Sample Disclaimer) -->
+        <section id="before-after" class="bg-limestone py-16 sm:py-24 border-b border-hairline">
             <div class="wrap">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                     <div>
-                        <span class="eyebrow mb-2">BEFORE &amp; AFTER</span>
-                        <h2 class="text-[28px] sm:text-[38px] font-extrabold tracking-[-1.2px] leading-[1.25] text-ink">
-                            3D 설계안이 실제 공간이 되는 과정
+                        <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronzeDark block mb-2">BEFORE &amp; AFTER</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-graphite">
+                            3D 설계안이 실제 공간으로 이어지는 과정
                         </h2>
-                        <p class="text-[15px] text-muted mt-2">
-                            시공 전 3D 설계안과 완공 결과, 그리고 정확한 치수가 담긴 2D 평면도를 직접 비교해보세요.
+                        <p class="text-xs sm:text-sm text-slateink mt-2">
+                            ※ 아래 거실 슬라이더 및 주방 3단 구성은 <strong>비교 UI 안내용 가상 샘플</strong>이며, 실제 의뢰 프로젝트의 실측 치수와 마감재에 맞춰 개별 작도됩니다.
                         </p>
                     </div>
-                    <a href="#portfolio" class="text-[14px] font-bold text-ink underline underline-offset-4 hover:opacity-65 transition shrink-0">
-                        전체 포트폴리오 보기 &#8594;
+                    <a href="#portfolio" class="text-xs font-bold text-graphite underline underline-offset-4 hover:text-bronze transition shrink-0">
+                        실제 ARDENT 3D 작업물 보기 &#8594;
                     </a>
                 </div>
 
-                <!-- 12-Col Split: Left Type 1 (Living Drag Slider) + Right Type 2 (Kitchen 3-Tier Stack) -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
                     <!-- TYPE 1 (거실): 좌우 드래그 슬라이더 (< >) -->
-                    <div class="lg:col-span-7 bg-white border border-hairline rounded-[10px] p-5 sm:p-6">
+                    <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                             <div>
-                                <span class="text-xs font-extrabold tracking-wider uppercase text-eyebrow">TYPE 01 · INTERACTIVE SLIDER</span>
-                                <h3 class="text-[20px] font-extrabold text-ink mt-0.5">거실 3D 설계안 &#8596; 완공 예시 비교</h3>
+                                <span class="text-[11px] font-bold tracking-wider uppercase text-bronze">TYPE 01 · INTERACTIVE SLIDER</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-graphite mt-0.5">거실 3D 설계안 &#8596; 완공 예시 비교</h3>
                             </div>
-                            <div class="inline-flex p-1 rounded-[6px] bg-stonebg border border-hairline">
-                                <button type="button" id="baTabLiving" onclick="switchSliderSpace('living')" class="px-3 py-1.5 rounded-[4px] text-xs font-bold bg-ink text-white transition">거실 비교</button>
-                                <button type="button" id="baTabKitchen" onclick="switchSliderSpace('kitchen')" class="px-3 py-1.5 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition">주방 슬라이더</button>
+                            <div class="inline-flex p-1 rounded-lg bg-limestone border border-hairline">
+                                <button type="button" id="baTabLiving" onclick="switchSliderSpace('living')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-graphite text-white transition">거실 샘플</button>
+                                <button type="button" id="baTabKitchen" onclick="switchSliderSpace('kitchen')" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slateink hover:text-graphite transition">주방 샘플</button>
                             </div>
                         </div>
 
-                        <!-- Drag Slider Container -->
-                        <div id="baContainer" class="relative w-full aspect-[1200/780] rounded-[10px] overflow-hidden select-none border border-hairline bg-stonebg">
-                            <!-- Right Base Layer: 완공 예시 -->
+                        <div id="baContainer" class="relative w-full aspect-[1200/780] rounded-xl overflow-hidden select-none border border-hairline bg-limestone">
                             <div class="absolute inset-0 w-full h-full">
-                                <img id="baAfterImg" src="./images/living-after.jpg" alt="완공 예시 공간" class="w-full h-full object-cover">
-                                <span class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-[4px] bg-ink text-white text-xs sm:text-[13px] font-bold shadow-md pointer-events-none">
-                                    완공 예시
+                                <img id="baAfterImg" src="./images/living-after.jpg" alt="거실 완공 예시 샘플" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-md bg-graphite text-white text-xs font-bold shadow-md pointer-events-none">
+                                    완공 예시 (샘플)
                                 </span>
                             </div>
 
-                            <!-- Left Clipped Layer: 3D 설계안 -->
                             <div id="baBeforeClip" class="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white" style="width: 50%;">
                                 <div id="baBeforeInner" class="h-full relative">
-                                    <img id="baBeforeImg" src="./images/living-3d.jpg" alt="3D 설계안 스케치" class="w-full h-full object-cover">
+                                    <img id="baBeforeImg" src="./images/living-3d.jpg" alt="거실 3D 설계안 샘플" class="w-full h-full object-cover">
                                 </div>
-                                <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-[4px] bg-white text-ink text-xs sm:text-[13px] font-extrabold shadow-md pointer-events-none">
-                                    3D 설계안
+                                <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-md bg-white text-graphite text-xs font-extrabold shadow-md pointer-events-none">
+                                    3D 설계안 (샘플)
                                 </span>
                             </div>
 
-                            <!-- Center Handle (< >) matching reference media_1796652624547_639b4ab4.jpg -->
                             <div id="baHandle" class="absolute inset-y-0 w-12 -ml-6 flex items-center justify-center pointer-events-none z-10" style="left: 50%;">
                                 <div class="ba-handle-box">
-                                    <span class="text-base tracking-tighter">&lt; &gt;</span>
+                                    <span class="text-sm tracking-tighter">&lt; &gt;</span>
                                 </div>
                             </div>
 
-                            <!-- Full-area Range Input -->
                             <input type="range" id="baRange" min="5" max="95" value="50" aria-label="3D 설계안과 완공 예시 좌우 비교 슬라이더" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
                         </div>
 
-                        <!-- Quick Ratio Controls & Highlights -->
                         <div class="mt-4 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-                            <p class="text-[13.5px] text-ink2">
-                                핸들(<strong>&lt; &gt;</strong>)을 좌우로 드래그해 간접 등박스·우드 마루·가구 비례 일치도를 확인하세요.
+                            <p class="text-xs sm:text-[13px] text-slateink">
+                                중앙 핸들(<strong>&lt; &gt;</strong>)을 좌우로 움직여 3D 시안과 완공 공간의 비례·동선 일치를 확인할 수 있습니다.
                             </p>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="setBaRatio(15)" class="px-2.5 py-1 rounded-[4px] text-xs font-semibold border border-outline hover:border-ink transition">완공 중심</button>
-                                <button type="button" onclick="setBaRatio(50)" class="px-2.5 py-1 rounded-[4px] text-xs font-bold bg-ink text-white transition">50:50</button>
-                                <button type="button" onclick="setBaRatio(85)" class="px-2.5 py-1 rounded-[4px] text-xs font-semibold border border-outline hover:border-ink transition">3D 중심</button>
+                                <button type="button" onclick="setBaRatio(15)" class="px-2.5 py-1 rounded text-xs font-semibold border border-hairline hover:border-graphite transition">완공 중심</button>
+                                <button type="button" onclick="setBaRatio(50)" class="px-2.5 py-1 rounded text-xs font-bold bg-graphite text-white transition">50:50</button>
+                                <button type="button" onclick="setBaRatio(85)" class="px-2.5 py-1 rounded text-xs font-semibold border border-hairline hover:border-graphite transition">3D 중심</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- TYPE 2 (주방): 3D 설계안 -> 완공 예시 -> 2D 평면도 3단 세로 비교 -->
-                    <div id="kitchen-compare" class="lg:col-span-5 bg-white border border-hairline rounded-[10px] p-5 sm:p-6 space-y-3.5">
-                        <div class="mb-1">
-                            <span class="text-xs font-extrabold tracking-wider uppercase text-eyebrow">TYPE 02 · 3-TIER COMPARISON</span>
-                            <h3 class="text-[20px] font-extrabold text-ink mt-0.5">주방 3D · 완공 · 2D 평면도</h3>
+                    <div id="kitchen-compare" class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-3.5">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-bronze">TYPE 02 · 3-TIER COMPARISON</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-graphite mt-0.5">주방 3D · 완공 · 2D 평면도</h3>
                         </div>
 
-                        <!-- Tier 1: 3D 설계안 -->
-                        <div class="relative rounded-[6px] overflow-hidden aspect-[602/360] border border-hairline bg-stonebg">
-                            <img src="./images/kitchen-3d.jpg" alt="주방 3D 설계안" class="w-full h-full object-cover">
-                            <span class="absolute bottom-3 left-3 px-3.5 py-1.5 rounded-[4px] bg-white text-ink text-xs font-extrabold shadow-sm">
+                        <div class="relative rounded-lg overflow-hidden aspect-[602/360] border border-hairline bg-limestone">
+                            <img src="./images/kitchen-3d.jpg" alt="주방 3D 설계안 샘플" class="w-full h-full object-cover">
+                            <span class="absolute bottom-3 left-3 px-3.5 py-1.5 rounded bg-white text-graphite text-xs font-extrabold shadow-sm">
                                 3D 설계안
                             </span>
                         </div>
 
-                        <!-- Tier 2: 완공 예시 -->
-                        <div class="relative rounded-[6px] overflow-hidden aspect-[602/360] border border-hairline bg-stonebg">
-                            <img src="./images/kitchen-after.jpg" alt="주방 완공 예시" class="w-full h-full object-cover">
-                            <span class="absolute bottom-3 left-3 px-3.5 py-1.5 rounded-[4px] bg-ink text-white text-xs font-bold shadow-sm">
+                        <div class="relative rounded-lg overflow-hidden aspect-[602/360] border border-hairline bg-limestone">
+                            <img src="./images/kitchen-after.jpg" alt="주방 완공 예시 샘플" class="w-full h-full object-cover">
+                            <span class="absolute bottom-3 left-3 px-3.5 py-1.5 rounded bg-graphite text-white text-xs font-bold shadow-sm">
                                 완공 예시
                             </span>
                         </div>
 
-                        <!-- Tier 3: 2D 평면도 (Exact vector blueprint matching media_1796652624558_5d1a832f.jpg) -->
-                        <div class="rounded-[6px] border border-hairline bg-[#faf9f7] p-3.5">
-                            <svg class="w-full h-auto text-ink" viewBox="0 0 420 235" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="주방 2D 평면도 치수 예시">
-                                <!-- Top vertical dimension 600 -->
-                                <line x1="28" y1="22" x2="28" y2="54" stroke="#6b7078" stroke-width="0.9"/>
-                                <line x1="23" y1="22" x2="33" y2="22" stroke="#6b7078" stroke-width="0.9"/>
-                                <line x1="23" y1="54" x2="33" y2="54" stroke="#6b7078" stroke-width="0.9"/>
-                                <text x="14" y="42" fill="#3b4048" font-size="11" font-weight="600" text-anchor="middle">600</text>
+                        <div class="rounded-lg border border-hairline bg-paper p-3.5">
+                            <svg class="w-full h-auto text-graphite" viewBox="0 0 420 235" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="주방 2D 평면도 가상 치수 예시">
+                                <line x1="28" y1="22" x2="28" y2="54" stroke="#5A5854" stroke-width="0.9"/>
+                                <line x1="23" y1="22" x2="33" y2="22" stroke="#5A5854" stroke-width="0.9"/>
+                                <line x1="23" y1="54" x2="33" y2="54" stroke="#5A5854" stroke-width="0.9"/>
+                                <text x="14" y="42" fill="#5A5854" font-size="11" font-weight="600" text-anchor="middle">600</text>
 
-                                <!-- Outer structural kitchen wall -->
-                                <rect x="58" y="22" width="320" height="160" stroke="#17191c" stroke-width="3"/>
-                                <!-- Window on left wall -->
-                                <rect x="55" y="72" width="6" height="58" fill="#ffffff" stroke="#17191c" stroke-width="1.2"/>
-                                <line x1="58" y1="72" x2="58" y2="130" stroke="#17191c" stroke-width="1"/>
-                                <text x="72" y="106" fill="#3b4048" font-size="11" font-weight="600">창</text>
+                                <rect x="58" y="22" width="320" height="160" stroke="#252726" stroke-width="3"/>
+                                <rect x="55" y="72" width="6" height="58" fill="#FAF9F6" stroke="#252726" stroke-width="1.2"/>
+                                <line x1="58" y1="72" x2="58" y2="130" stroke="#252726" stroke-width="1"/>
+                                <text x="72" y="106" fill="#5A5854" font-size="11" font-weight="600">창</text>
 
-                                <!-- ㄱ-shaped counter top & right -->
-                                <path d="M58 54 H324 V104 H378" stroke="#17191c" stroke-width="1.2"/>
-                                <!-- 4-burner cooktop -->
-                                <circle cx="76" cy="33" r="4" stroke="#17191c" stroke-width="1"/>
-                                <circle cx="90" cy="33" r="4" stroke="#17191c" stroke-width="1"/>
-                                <circle cx="76" cy="44" r="4" stroke="#17191c" stroke-width="1"/>
-                                <circle cx="90" cy="44" r="4" stroke="#17191c" stroke-width="1"/>
-                                <text x="145" y="42" fill="#17191c" font-size="11" font-weight="700">ㄱ자 작업대</text>
-                                <!-- Sink -->
-                                <rect x="218" y="28" width="44" height="20" rx="2" stroke="#17191c" stroke-width="1"/>
+                                <path d="M58 54 H324 V104 H378" stroke="#252726" stroke-width="1.2"/>
+                                <circle cx="76" cy="33" r="4" stroke="#252726" stroke-width="1"/>
+                                <circle cx="90" cy="33" r="4" stroke="#252726" stroke-width="1"/>
+                                <circle cx="76" cy="44" r="4" stroke="#252726" stroke-width="1"/>
+                                <circle cx="90" cy="44" r="4" stroke="#252726" stroke-width="1"/>
+                                <text x="145" y="42" fill="#252726" font-size="11" font-weight="700">ㄱ자 작업대</text>
+                                <rect x="218" y="28" width="44" height="20" rx="2" stroke="#252726" stroke-width="1"/>
 
-                                <!-- Passage dimension 1,050 -->
-                                <line x1="200" y1="56" x2="200" y2="122" stroke="#6b7078" stroke-width="0.9" stroke-dasharray="2 2"/>
-                                <text x="208" y="92" fill="#17191c" font-size="11" font-weight="700">통로 1,050</text>
+                                <line x1="200" y1="56" x2="200" y2="122" stroke="#7C6A58" stroke-width="0.9" stroke-dasharray="2 2"/>
+                                <text x="208" y="92" fill="#252726" font-size="11" font-weight="700">통로 1,050</text>
 
-                                <!-- Island counter 1,800 x 900 -->
-                                <rect x="136" y="122" width="122" height="44" stroke="#17191c" stroke-width="1.3" fill="#ffffff"/>
-                                <text x="197" y="148" fill="#17191c" font-size="12" font-weight="700" text-anchor="middle">아일랜드</text>
-                                <!-- 900 height label -->
-                                <line x1="126" y1="122" x2="126" y2="166" stroke="#6b7078" stroke-width="0.9"/>
-                                <text x="112" y="148" fill="#3b4048" font-size="11" font-weight="600" text-anchor="middle">900</text>
-                                <!-- 1,800 width label with clean dimension line break -->
-                                <line x1="136" y1="173" x2="177" y2="173" stroke="#6b7078" stroke-width="0.9"/>
-                                <line x1="217" y1="173" x2="258" y2="173" stroke="#6b7078" stroke-width="0.9"/>
-                                <text x="197" y="177" fill="#3b4048" font-size="11" font-weight="600" text-anchor="middle">1,800</text>
+                                <rect x="136" y="122" width="122" height="44" stroke="#252726" stroke-width="1.3" fill="#FFFFFF"/>
+                                <text x="197" y="148" fill="#252726" font-size="12" font-weight="700" text-anchor="middle">아일랜드</text>
+                                <line x1="126" y1="122" x2="126" y2="166" stroke="#5A5854" stroke-width="0.9"/>
+                                <text x="112" y="148" fill="#5A5854" font-size="11" font-weight="600" text-anchor="middle">900</text>
 
-                                <!-- Fridge cabinet (냉장고장) -->
-                                <rect x="330" y="108" width="46" height="42" stroke="#17191c" stroke-width="1.2"/>
-                                <line x1="330" y1="108" x2="376" y2="150" stroke="#6b7078" stroke-width="0.8"/>
-                                <line x1="376" y1="108" x2="330" y2="150" stroke="#6b7078" stroke-width="0.8"/>
-                                <text x="323" y="128" fill="#17191c" font-size="11" font-weight="700" text-anchor="end">냉장고장</text>
+                                <line x1="136" y1="173" x2="177" y2="173" stroke="#5A5854" stroke-width="0.9"/>
+                                <line x1="217" y1="173" x2="258" y2="173" stroke="#5A5854" stroke-width="0.9"/>
+                                <text x="197" y="177" fill="#5A5854" font-size="11" font-weight="600" text-anchor="middle">1,800</text>
 
-                                <!-- Passage door arc to living room -->
-                                <rect x="272" y="180" width="52" height="5" fill="#faf9f7"/>
-                                <path d="M272 182 Q272 142 320 142" stroke="#6b7078" stroke-width="1" stroke-dasharray="3 3"/>
-                                <line x1="320" y1="182" x2="320" y2="142" stroke="#17191c" stroke-width="1"/>
-                                <text x="296" y="177" fill="#3b4048" font-size="10.5" font-weight="600" text-anchor="middle">거실로</text>
+                                <rect x="330" y="108" width="46" height="42" stroke="#252726" stroke-width="1.2"/>
+                                <line x1="330" y1="108" x2="376" y2="150" stroke="#7C6A58" stroke-width="0.8"/>
+                                <line x1="376" y1="108" x2="330" y2="150" stroke="#7C6A58" stroke-width="0.8"/>
+                                <text x="323" y="128" fill="#252726" font-size="11" font-weight="700" text-anchor="end">냉장고장</text>
 
-                                <!-- Overall width 4,800 -->
-                                <line x1="58" y1="204" x2="378" y2="204" stroke="#6b7078" stroke-width="0.9"/>
-                                <line x1="58" y1="198" x2="58" y2="210" stroke="#6b7078" stroke-width="0.9"/>
-                                <line x1="378" y1="198" x2="378" y2="210" stroke="#6b7078" stroke-width="0.9"/>
-                                <text x="218" y="222" fill="#17191c" font-size="11.5" font-weight="700" text-anchor="middle">4,800</text>
+                                <rect x="272" y="180" width="52" height="5" fill="#FAF9F6"/>
+                                <path d="M272 182 Q272 142 320 142" stroke="#7C6A58" stroke-width="1" stroke-dasharray="3 3"/>
+                                <line x1="320" y1="182" x2="320" y2="142" stroke="#252726" stroke-width="1"/>
+                                <text x="296" y="177" fill="#5A5854" font-size="10.5" font-weight="600" text-anchor="middle">거실로</text>
+
+                                <line x1="58" y1="204" x2="378" y2="204" stroke="#5A5854" stroke-width="0.9"/>
+                                <line x1="58" y1="198" x2="58" y2="210" stroke="#5A5854" stroke-width="0.9"/>
+                                <line x1="378" y1="198" x2="378" y2="210" stroke="#5A5854" stroke-width="0.9"/>
+                                <text x="218" y="222" fill="#252726" font-size="11.5" font-weight="700" text-anchor="middle">4,800</text>
                             </svg>
-                            <p class="text-xs text-muted mt-1">주방 평면도 예시 (단위 mm, 가상 치수)</p>
+                            <p class="text-[11.5px] text-slateink mt-1">주방 평면도 예시 (단위 mm, 가상 치수)</p>
                         </div>
                     </div>
 
@@ -727,478 +485,463 @@
             </div>
         </section>
 
-        <!-- SECTION 3: PORTFOLIO / 시공사례 (4-col Grid + Underline Tabs matching livartuiwang.com) -->
-        <section id="portfolio" class="sec bg-white">
+        <!-- SECTION 3: 실제 작업 사례 포트폴리오 (ONLY 4 Verified Real ARDENT 3D Works, Zero External Stock Photos) -->
+        <section id="portfolio" class="bg-paper py-16 sm:py-24 border-b border-hairline">
             <div class="wrap">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
-                        <span class="eyebrow mb-2">PORTFOLIO</span>
-                        <h2 class="text-[28px] sm:text-[38px] font-extrabold tracking-[-1.2px] leading-[1.25] text-ink">
-                            어떤 공간의 설계·3D를 찾으시나요?
+                        <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronzeDark block mb-2">ACTUAL 3D PORTFOLIO</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-graphite">
+                            실제 ARDENT 3D 모델링 작업 사례
                         </h2>
+                        <p class="text-xs sm:text-sm text-slateink mt-2">
+                            외부 참고 사진 없이 ARDENT가 직접 모델링한 실제 3D 작업물만 수록했습니다. 클릭 시 참고 평면 도면 구성을 함께 확인할 수 있습니다.
+                        </p>
                     </div>
-                    <span class="text-sm font-bold text-ink underline underline-offset-4">카드를 클릭하면 3D·CAD 도면을 비교할 수 있습니다</span>
+
+                    <!-- Pill Segmented Filter Tabs -->
+                    <div class="flex flex-wrap gap-2" id="portfolioFilters">
+                        <button type="button" data-filter="all" aria-selected="true" class="pf-pill px-4 py-2 rounded-full text-xs font-bold bg-graphite text-white transition">전체 (4)</button>
+                        <button type="button" data-filter="cafe" aria-selected="false" class="pf-pill px-4 py-2 rounded-full text-xs font-semibold bg-limestone text-slateink hover:text-graphite border border-hairline transition">카페 · 베이커리 (2)</button>
+                        <button type="button" data-filter="commercial" aria-selected="false" class="pf-pill px-4 py-2 rounded-full text-xs font-semibold bg-limestone text-slateink hover:text-graphite border border-hairline transition">음식점 · 상업공간 (1)</button>
+                        <button type="button" data-filter="residential" aria-selected="false" class="pf-pill px-4 py-2 rounded-full text-xs font-semibold bg-limestone text-slateink hover:text-graphite border border-hairline transition">주거 · 숙박공간 (1)</button>
+                    </div>
                 </div>
 
-                <!-- Filter Tabs (livartuiwang.com underline style) -->
-                <div class="flex flex-wrap gap-6 border-b border-hairline mb-8" id="portfolioFilters">
-                    <button type="button" data-filter="all" aria-selected="true" class="pf-tab pb-3 text-[15.5px] font-extrabold text-ink border-b-2 border-ink -mb-px transition">전체 (8)</button>
-                    <button type="button" data-filter="cafe" aria-selected="false" class="pf-tab pb-3 text-[15.5px] font-semibold text-[#a3a099] hover:text-ink border-b-2 border-transparent -mb-px transition">카페 · 베이커리 (3)</button>
-                    <button type="button" data-filter="commercial" aria-selected="false" class="pf-tab pb-3 text-[15.5px] font-semibold text-[#a3a099] hover:text-ink border-b-2 border-transparent -mb-px transition">음식점 · 상업공간 (1)</button>
-                    <button type="button" data-filter="private" aria-selected="false" class="pf-tab pb-3 text-[15.5px] font-semibold text-[#a3a099] hover:text-ink border-b-2 border-transparent -mb-px transition">프라이빗 · VIP룸 (1)</button>
-                    <button type="button" data-filter="residential" aria-selected="false" class="pf-tab pb-3 text-[15.5px] font-semibold text-[#a3a099] hover:text-ink border-b-2 border-transparent -mb-px transition">주거 · 숙박공간 (3)</button>
-                </div>
-
-                <!-- Portfolio Grid -->
-                <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8">
-                    <!-- Rendered by JS -->
+                <!-- 2x2 Grid of 4 Verified Real Works -->
+                <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <!-- Rendered via JS -->
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 4: 단가표 & 실시간 자동 견적기 (livartuiwang.com .why 4-card grid + Monochrome Calculator) -->
-        <section id="pricing" class="sec sec-bg border-y border-hairline">
+        <!-- SECTION 4: 공식 단가표 & 실시간 자동 견적기 (2-Column Architectural Spec + Calculator) -->
+        <section id="pricing" class="bg-limestone py-16 sm:py-24 border-b border-hairline">
             <div class="wrap">
-                <div class="mb-10">
-                    <span class="eyebrow mb-2">OFFICIAL RATE CARD</span>
-                    <h2 class="text-[28px] sm:text-[38px] font-extrabold tracking-[-1.2px] leading-[1.25] text-ink">
-                        투명한 공식 단가와 실시간 자동 견적기
+                <div class="max-w-2xl mb-10">
+                    <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronzeDark block mb-2">RATE CARD &amp; SIMULATOR</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-graphite">
+                        공식 기준 단가표 &amp; 실시간 견적기
                     </h2>
+                    <p class="text-xs sm:text-sm text-slateink mt-2">
+                        ※ 아래 금액은 부가세(VAT) 별도 기준 기본 단가이며, 공간 구조·난이도·추가 수정 범위에 따라 사전 협의 후 확정됩니다. (현장 시공 제외, 설계·3D 외주 기준)
+                    </p>
                 </div>
 
-                <!-- 4-Card Rate Grid matching livartuiwang.com .why -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-                    <div class="bg-white border border-hairline rounded-[10px] p-7">
-                        <span class="text-[13px] font-extrabold text-ink block mb-2">01</span>
-                        <h3 class="text-[20px] font-extrabold text-ink mb-1">캐드 평면도</h3>
-                        <p class="text-[24px] font-extrabold text-ink tracking-tight mb-3">10,000<span class="text-sm font-semibold text-muted ml-1">원 / 장 (30평 기준)</span></p>
-                        <p class="text-[14.5px] text-muted leading-[1.6]">동선·가구 배치·실측 치수 기반 기본 레이아웃 작도</p>
-                    </div>
-                    <div class="bg-white border border-hairline rounded-[10px] p-7">
-                        <span class="text-[13px] font-extrabold text-ink block mb-2">02</span>
-                        <h3 class="text-[20px] font-extrabold text-ink mb-1">캐드 입면도</h3>
-                        <p class="text-[24px] font-extrabold text-ink tracking-tight mb-3">15,000<span class="text-sm font-semibold text-muted ml-1">원 / 장</span></p>
-                        <p class="text-[14.5px] text-muted leading-[1.6]">벽체 높이·파사드·창호·마감재 분할 입면 설계</p>
-                    </div>
-                    <div class="bg-white border border-hairline rounded-[10px] p-7">
-                        <span class="text-[13px] font-extrabold text-ink block mb-2">03</span>
-                        <h3 class="text-[20px] font-extrabold text-ink mb-1">그 외 도면</h3>
-                        <p class="text-[24px] font-extrabold text-ink tracking-tight mb-3">5,000<span class="text-sm font-semibold text-muted ml-1">원 / 장</span></p>
-                        <p class="text-[14.5px] text-muted leading-[1.6]">천장도·전기/조명도·설비도·제작 가구 상세도</p>
-                    </div>
-                    <div class="bg-ink text-white rounded-[10px] p-7">
-                        <span class="text-[13px] font-extrabold text-white/60 block mb-2">04 · BEST</span>
-                        <h3 class="text-[20px] font-extrabold text-white mb-1">3D 모델링</h3>
-                        <p class="text-[24px] font-extrabold text-white tracking-tight mb-3">15,000<span class="text-sm font-semibold text-white/70 ml-1">원 / 평당</span></p>
-                        <p class="text-[14.5px] text-white/80 leading-[1.6]">SketchUp 모델링 + 원하는 구도 10컷 이내 렌더링</p>
-                    </div>
-                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column (5 Cols): Official Rate List -->
+                    <div class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-6 sm:p-8 space-y-5">
+                        <h3 class="text-lg font-extrabold text-graphite border-b border-hairline pb-3">ARDENT 정찰제 기준 단가</h3>
 
-                <!-- Interactive Quote Calculator (Monochrome UI matching livartuiwang.com) -->
-                <div class="bg-white border border-hairline rounded-[10px] overflow-hidden">
-                    <div class="grid grid-cols-1 lg:grid-cols-12">
-                        <div class="lg:col-span-7 p-6 sm:p-9 space-y-7">
+                        <div class="space-y-4 divide-y divide-hairline text-sm">
+                            <div class="pt-1 flex items-baseline justify-between gap-4">
+                                <div>
+                                    <span class="font-bold text-graphite block">캐드 평면도</span>
+                                    <span class="text-xs text-slateink">30평 기준 · 동선 및 가구 배치</span>
+                                </div>
+                                <strong class="font-display text-2xl font-semibold text-graphite shrink-0">10,000<span class="font-sans text-xs font-medium ml-0.5">원 / 장</span></strong>
+                            </div>
+                            <div class="pt-4 flex items-baseline justify-between gap-4">
+                                <div>
+                                    <span class="font-bold text-graphite block">캐드 입면도</span>
+                                    <span class="text-xs text-slateink">벽체 입면 · 파사드 · 마감 분할</span>
+                                </div>
+                                <strong class="font-display text-2xl font-semibold text-graphite shrink-0">15,000<span class="font-sans text-xs font-medium ml-0.5">원 / 장</span></strong>
+                            </div>
+                            <div class="pt-4 flex items-baseline justify-between gap-4">
+                                <div>
+                                    <span class="font-bold text-graphite block">그 외 세부 도면</span>
+                                    <span class="text-xs text-slateink">천장도 · 전기/조명도 · 설비 · 상세도</span>
+                                </div>
+                                <strong class="font-display text-2xl font-semibold text-graphite shrink-0">5,000<span class="font-sans text-xs font-medium ml-0.5">원 / 장</span></strong>
+                            </div>
+                            <div class="pt-4 flex items-baseline justify-between gap-4">
+                                <div>
+                                    <span class="font-bold text-bronzeDark block">SketchUp 3D 모델링</span>
+                                    <span class="text-xs text-slateink">원하는 구도 10컷 이내 제공</span>
+                                </div>
+                                <strong class="font-display text-2xl font-semibold text-bronzeDark shrink-0">15,000<span class="font-sans text-xs font-medium ml-0.5">원 / 평</span></strong>
+                            </div>
+                        </div>
+
+                        <p class="text-[11.5px] text-slateink bg-limestone/70 p-3.5 rounded-lg leading-relaxed">
+                            30평 초과 대형 평수의 평면도는 면적 비율에 따라 소폭 가산될 수 있으며, 정확한 최종 견적은 자료 확인 후 안내드립니다.
+                        </p>
+                    </div>
+
+                    <!-- Right Column (7 Cols): Live Quote Calculator -->
+                    <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl overflow-hidden">
+                        <div class="p-6 sm:p-8 space-y-6">
                             <div class="flex items-center justify-between border-b border-hairline pb-4">
                                 <div>
-                                    <h3 class="text-[20px] font-extrabold text-ink">실시간 예상 견적 시뮬레이터</h3>
-                                    <p class="text-xs text-muted mt-1">의뢰하실 평수와 필요한 도면 장수를 선택해주세요.</p>
+                                    <h3 class="text-lg font-extrabold text-graphite">실시간 예상 견적 계산기</h3>
+                                    <p class="text-xs text-slateink mt-0.5">면적과 도면 장수를 조절하면 예상 비용이 자동 합산됩니다.</p>
                                 </div>
-                                <button type="button" onclick="resetCalculator()" class="px-3 py-1.5 rounded-[6px] border border-outline text-xs font-bold text-ink hover:border-ink transition">
+                                <button type="button" onclick="resetCalculator()" class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-bold text-graphite hover:bg-limestone transition">
                                     초기화
                                 </button>
                             </div>
 
-                            <!-- 1. Space Area -->
-                            <div class="space-y-3">
+                            <!-- Area Slider -->
+                            <div class="space-y-2.5">
                                 <div class="flex items-center justify-between">
-                                    <label for="calcArea" class="text-[15px] font-bold text-ink">1. 공간 면적 (평수)</label>
-                                    <div class="px-3 py-1 rounded-[6px] bg-stonebg border border-hairline text-sm font-extrabold text-ink">
-                                        <span id="areaDisplay" class="text-lg">30</span>평 (약 <span id="sqmDisplay">99</span>㎡)
+                                    <label for="calcArea" class="text-sm font-bold text-graphite">1. 공간 면적 (평수)</label>
+                                    <div class="px-3 py-1 rounded-md bg-limestone border border-hairline text-sm font-bold text-graphite">
+                                        <span id="areaDisplay" class="font-display text-xl">30</span>평 (약 <span id="sqmDisplay">99</span>㎡)
                                     </div>
                                 </div>
-                                <input type="range" id="calcArea" min="5" max="100" step="1" value="30" class="w-full lv-range" oninput="updateQuote()">
-                                <div class="flex justify-between text-xs text-muted">
+                                <input type="range" id="calcArea" min="5" max="100" step="1" value="30" class="w-full ardent-range" oninput="updateQuote()">
+                                <div class="flex justify-between text-[11px] text-slateink">
                                     <span>5평</span><span>30평 (기준)</span><span>60평</span><span>100평</span>
                                 </div>
                             </div>
 
-                            <!-- 2. CAD Steppers -->
-                            <div class="space-y-3 pt-2 border-t border-hairline">
-                                <div class="text-[15px] font-bold text-ink">2. 2D CAD 도면 장수</div>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                                    <div class="p-4 rounded-[8px] bg-stonebg border border-hairline flex flex-col justify-between">
-                                        <div>
-                                            <span class="text-xs font-extrabold text-ink block">캐드 평면도</span>
-                                            <span class="text-[11.5px] text-muted">장당 10,000원</span>
-                                        </div>
-                                        <div class="flex items-center justify-between mt-3 bg-white rounded-[6px] border border-hairline p-1">
-                                            <button type="button" onclick="adjustCount('floorCount', -1)" class="w-7 h-7 font-bold hover:bg-stonebg rounded" aria-label="평면도 감소">-</button>
-                                            <span class="text-sm font-extrabold"><span id="floorCount">1</span>장</span>
-                                            <button type="button" onclick="adjustCount('floorCount', 1)" class="w-7 h-7 font-bold hover:bg-stonebg rounded" aria-label="평면도 증가">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="p-4 rounded-[8px] bg-stonebg border border-hairline flex flex-col justify-between">
-                                        <div>
-                                            <span class="text-xs font-extrabold text-ink block">캐드 입면도</span>
-                                            <span class="text-[11.5px] text-muted">장당 15,000원</span>
-                                        </div>
-                                        <div class="flex items-center justify-between mt-3 bg-white rounded-[6px] border border-hairline p-1">
-                                            <button type="button" onclick="adjustCount('elevCount', -1)" class="w-7 h-7 font-bold hover:bg-stonebg rounded" aria-label="입면도 감소">-</button>
-                                            <span class="text-sm font-extrabold"><span id="elevCount">2</span>장</span>
-                                            <button type="button" onclick="adjustCount('elevCount', 1)" class="w-7 h-7 font-bold hover:bg-stonebg rounded" aria-label="입면도 증가">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="p-4 rounded-[8px] bg-stonebg border border-hairline flex flex-col justify-between">
-                                        <div>
-                                            <span class="text-xs font-extrabold text-ink block">그 외 도면</span>
-                                            <span class="text-[11.5px] text-muted">장당 5,000원</span>
-                                        </div>
-                                        <div class="flex items-center justify-between mt-3 bg-white rounded-[6px] border border-hairline p-1">
-                                            <button type="button" onclick="adjustCount('extraCount', -1)" class="w-7 h-7 font-bold hover:bg-stonebg rounded" aria-label="기타 도면 감소">-</button>
-                                            <span class="text-sm font-extrabold"><span id="extraCount">2</span>장</span>
-                                            <button type="button" onclick="adjustCount('extraCount', 1)" class="w-7 h-7 font-bold hover:bg-stonebg rounded" aria-label="기타 도면 증가">+</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 3. 3D Modeling Toggle -->
-                            <div class="pt-2 border-t border-hairline">
-                                <label for="include3D" class="flex items-center justify-between p-4 rounded-[8px] bg-stonebg border border-hairline cursor-pointer gap-3">
-                                    <div class="flex items-start gap-3">
-                                        <input type="checkbox" id="include3D" checked onchange="updateQuote()" class="mt-1 w-4 h-4 accent-ink cursor-pointer">
-                                        <div>
-                                            <span class="text-sm font-extrabold text-ink block">SketchUp 3D 모델링 포함 (평당 15,000원)</span>
-                                            <span class="text-xs text-muted">선택 <span id="inlineAreaText">30</span>평 기준 · 원하는 구도 10컷 이내 포함</span>
-                                        </div>
-                                    </div>
-                                    <span class="hidden sm:inline-block px-2.5 py-1 rounded-[4px] bg-ink text-white text-[11px] font-bold shrink-0">10컷 이내</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Right Monochrome Receipt Summary -->
-                        <div class="lg:col-span-5 bg-ink text-white p-6 sm:p-9 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+                            <!-- CAD Steppers -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-hairline">
+                                <div class="p-3.5 rounded-xl bg-paper border border-hairline flex flex-col justify-between">
                                     <div>
-                                        <span class="text-[11px] tracking-[2px] text-white/60 uppercase block font-bold">ESTIMATED QUOTE</span>
-                                        <h4 class="text-xl font-extrabold mt-0.5">예상 견적 명세서</h4>
+                                        <span class="text-xs font-bold text-graphite block">캐드 평면도</span>
+                                        <span class="text-[11px] text-slateink">장당 10,000원</span>
                                     </div>
-                                    <span class="text-xs px-2.5 py-1 rounded-[4px] bg-white/10 text-white/90" id="receiptAreaBadge">30평 (약 99㎡)</span>
-                                </div>
-
-                                <div class="space-y-3 text-sm border-b border-white/15 pb-5">
-                                    <div class="flex justify-between">
-                                        <span class="text-white/75">캐드 평면도 (<span id="receiptFloorQty">1</span>장)</span>
-                                        <span class="font-bold" id="receiptFloorCost">10,000원</span>
-                                    </div>
-                                    <div id="overAreaNotice" class="hidden text-xs text-white/80 bg-white/10 px-3 py-1.5 rounded flex justify-between">
-                                        <span>30평 초과 면적 비례 산정</span>
-                                        <span id="overAreaCost">+0원</span>
-                                    </div>
-                                    <div class="flex justify-between">
-                                        <span class="text-white/75">캐드 입면도 (<span id="receiptElevQty">2</span>장 &times; 15,000원)</span>
-                                        <span class="font-bold" id="receiptElevCost">30,000원</span>
-                                    </div>
-                                    <div class="flex justify-between">
-                                        <span class="text-white/75">그 외 도면 (<span id="receiptExtraQty">2</span>장 &times; 5,000원)</span>
-                                        <span class="font-bold" id="receiptExtraCost">10,000원</span>
-                                    </div>
-                                    <div class="flex justify-between pt-2 border-t border-white/10">
-                                        <span class="text-white/90 font-semibold">3D 모델링 (<span id="receipt3DArea">30</span>평)</span>
-                                        <span class="font-bold" id="receipt3DCost">450,000원</span>
+                                    <div class="flex items-center justify-between mt-3 bg-white rounded-lg border border-hairline p-1">
+                                        <button type="button" onclick="adjustCount('floorCount', -1)" class="w-7 h-7 font-bold hover:bg-limestone rounded" aria-label="평면도 감소">-</button>
+                                        <span class="text-sm font-bold"><span id="floorCount">1</span>장</span>
+                                        <button type="button" onclick="adjustCount('floorCount', 1)" class="w-7 h-7 font-bold hover:bg-limestone rounded" aria-label="평면도 증가">+</button>
                                     </div>
                                 </div>
-
-                                <div class="py-5 flex items-baseline justify-between">
-                                    <span class="text-sm text-white/80">총 예상 작업 비용</span>
-                                    <div class="text-right">
-                                        <strong class="text-3xl sm:text-4xl font-extrabold tabular-nums" id="receiptTotalCost">500,000</strong>
-                                        <span class="text-sm ml-1">원</span>
+                                <div class="p-3.5 rounded-xl bg-paper border border-hairline flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold text-graphite block">캐드 입면도</span>
+                                        <span class="text-[11px] text-slateink">장당 15,000원</span>
+                                    </div>
+                                    <div class="flex items-center justify-between mt-3 bg-white rounded-lg border border-hairline p-1">
+                                        <button type="button" onclick="adjustCount('elevCount', -1)" class="w-7 h-7 font-bold hover:bg-limestone rounded" aria-label="입면도 감소">-</button>
+                                        <span class="text-sm font-bold"><span id="elevCount">2</span>장</span>
+                                        <button type="button" onclick="adjustCount('elevCount', 1)" class="w-7 h-7 font-bold hover:bg-limestone rounded" aria-label="입면도 증가">+</button>
+                                    </div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-paper border border-hairline flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold text-graphite block">그 외 도면</span>
+                                        <span class="text-[11px] text-slateink">장당 5,000원</span>
+                                    </div>
+                                    <div class="flex items-center justify-between mt-3 bg-white rounded-lg border border-hairline p-1">
+                                        <button type="button" onclick="adjustCount('extraCount', -1)" class="w-7 h-7 font-bold hover:bg-limestone rounded" aria-label="기타 도면 감소">-</button>
+                                        <span class="text-sm font-bold"><span id="extraCount">2</span>장</span>
+                                        <button type="button" onclick="adjustCount('extraCount', 1)" class="w-7 h-7 font-bold hover:bg-limestone rounded" aria-label="기타 도면 증가">+</button>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="space-y-2.5">
-                                <button type="button" onclick="applyQuoteToForm()" class="w-full h-[48px] rounded-[6px] bg-white text-ink font-extrabold text-sm hover:bg-stonebg transition">
-                                    이 견적으로 간편 문의하기
-                                </button>
-                                <button type="button" onclick="copyQuoteSummary()" class="w-full h-[42px] rounded-[6px] border border-white/25 text-white text-xs font-semibold hover:bg-white/10 transition">
-                                    견적 내역 복사하기 (DM 문의용)
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 5: 5단계 진행 절차 (.flow matching livartuiwang.com) -->
-        <section id="process" class="sec bg-white">
-            <div class="wrap">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                    <div>
-                        <span class="eyebrow mb-2">PROCESS</span>
-                        <h2 class="text-[28px] sm:text-[38px] font-extrabold tracking-[-1.2px] leading-[1.25] text-ink">
-                            이 순서로 진행됩니다
-                        </h2>
-                    </div>
-                    <p class="text-sm text-muted">손스케치와 레퍼런스만 있으셔도 빠르게 시작하실 수 있습니다.</p>
-                </div>
-
-                <div class="flow-wrap">
-                    <div class="flow-track" aria-hidden="true"></div>
-                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                        <div class="flow-step is-on cursor-pointer" onclick="activateStep(this)">
-                            <div class="flow-dot">1</div>
-                            <div class="flow-card">
-                                <span class="text-[11px] font-extrabold tracking-widest text-eyebrow uppercase block mb-1">STEP 1</span>
-                                <h3 class="text-[18px] font-extrabold text-ink mb-2">상담 · 자료 접수</h3>
-                                <p class="text-[13.5px] text-muted leading-[1.6]">평수, 현장 치수 손스케치, 희망 컨셉 레퍼런스를 전달받습니다.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step cursor-pointer" onclick="activateStep(this)">
-                            <div class="flow-dot">2</div>
-                            <div class="flow-card">
-                                <span class="text-[11px] font-extrabold tracking-widest text-eyebrow uppercase block mb-1">STEP 2</span>
-                                <h3 class="text-[18px] font-extrabold text-ink mb-2">범위 · 단가 확정</h3>
-                                <p class="text-[13.5px] text-muted leading-[1.6]">필요한 도면 장수와 3D 컷 수에 맞춰 정찰제 견적을 확정합니다.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step cursor-pointer" onclick="activateStep(this)">
-                            <div class="flow-dot">3</div>
-                            <div class="flow-card">
-                                <span class="text-[11px] font-extrabold tracking-widest text-eyebrow uppercase block mb-1">STEP 3</span>
-                                <h3 class="text-[18px] font-extrabold text-ink mb-2">2D CAD 작도</h3>
-                                <p class="text-[13.5px] text-muted leading-[1.6]">정밀 규격의 평면도·입면도 및 세부 도면을 작도하고 컨펌합니다.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step cursor-pointer" onclick="activateStep(this)">
-                            <div class="flow-dot">4</div>
-                            <div class="flow-card">
-                                <span class="text-[11px] font-extrabold tracking-widest text-eyebrow uppercase block mb-1">STEP 4</span>
-                                <h3 class="text-[18px] font-extrabold text-ink mb-2">3D 모델링 · 조명</h3>
-                                <p class="text-[13.5px] text-muted leading-[1.6]">자재 매핑과 조명 분위기를 입혀 입체 시안을 구현합니다.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step cursor-pointer" onclick="activateStep(this)">
-                            <div class="flow-dot">5</div>
-                            <div class="flow-card">
-                                <span class="text-[11px] font-extrabold tracking-widest text-eyebrow uppercase block mb-1">STEP 5</span>
-                                <h3 class="text-[18px] font-extrabold text-ink mb-2">수정 · 최종 납품</h3>
-                                <p class="text-[13.5px] text-muted leading-[1.6]">피드백 반영 후 고화질 10컷 이내 3D와 CAD 원본을 납품합니다.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 6: DARK QUICK ESTIMATE BAND (.qe #17191c matching livartuiwang.com) -->
-        <section id="quick-estimate" class="bg-darkband text-white py-16">
-            <div class="wrap">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-4 space-y-2">
-                        <span class="text-xs font-extrabold tracking-[2.5px] uppercase text-[#8a8f96] block">QUICK ESTIMATE</span>
-                        <h2 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-[1.25]">간편 견적 및 외주 문의</h2>
-                        <p class="text-[14.5px] text-[#a9adb3] leading-relaxed">
-                            업체명과 연락처, 평수만 남겨주시면 자동 견적 내역과 함께 복사해 DM으로 바로 접수하실 수 있습니다.
-                        </p>
-                    </div>
-
-                    <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-                        <div>
-                            <label for="clientName" class="block text-[13px] font-semibold text-[#c9ccd1] mb-1.5">성함 / 업체명</label>
-                            <input type="text" id="clientName" required placeholder="예: OO인테리어" class="w-full h-[54px] px-4 rounded-[6px] bg-darkinput border border-darkborder text-white placeholder:text-[#7d828a] text-sm focus:outline-none focus:border-white">
-                        </div>
-                        <div>
-                            <label for="clientPhone" class="block text-[13px] font-semibold text-[#c9ccd1] mb-1.5">연락처 / @아이디</label>
-                            <input type="text" id="clientPhone" required placeholder="010-0000-0000 또는 @ID" class="w-full h-[54px] px-4 rounded-[6px] bg-darkinput border border-darkborder text-white placeholder:text-[#7d828a] text-sm focus:outline-none focus:border-white">
-                        </div>
-                        <div>
-                            <label for="formAreaInput" class="block text-[13px] font-semibold text-[#c9ccd1] mb-1.5">평수 / 의뢰내용</label>
-                            <input type="text" id="formAreaInput" value="30평 · CAD+3D" class="w-full h-[54px] px-4 rounded-[6px] bg-darkinput border border-darkborder text-white placeholder:text-[#7d828a] text-sm focus:outline-none focus:border-white">
-                        </div>
-                        <button type="submit" class="h-[54px] px-6 rounded-[6px] bg-white hover:bg-stonebg text-ink font-extrabold text-[15px] transition whitespace-nowrap">
-                            문의하기
-                        </button>
-                        <div class="sm:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <label class="inline-flex items-center gap-2 text-xs text-[#a9adb3] cursor-pointer">
-                                <input type="checkbox" required checked class="w-3.5 h-3.5 accent-white">
-                                <span>견적 상담을 위한 연락처·의뢰 내역 활용에 동의합니다.</span>
+                            <!-- 3D Toggle -->
+                            <label for="include3D" class="flex items-center justify-between p-4 rounded-xl bg-paper border border-hairline cursor-pointer gap-3">
+                                <div class="flex items-start gap-3">
+                                    <input type="checkbox" id="include3D" checked onchange="updateQuote()" class="mt-1 w-4 h-4 accent-bronzeDark cursor-pointer">
+                                    <div>
+                                        <span class="text-sm font-bold text-graphite block">SketchUp 3D 모델링 포함 (평당 15,000원)</span>
+                                        <span class="text-xs text-slateink">선택 <span id="inlineAreaText">30</span>평 기준 · 원하는 구도 10컷 이내 포함</span>
+                                    </div>
+                                </div>
+                                <span class="hidden sm:inline-block px-2.5 py-1 rounded bg-bronze text-white text-[11px] font-bold shrink-0">10컷 이내</span>
                             </label>
-                            <span id="liveQuoteSyncBadge" class="text-xs text-[#c9ccd1]">연동된 예상 견적: <strong class="text-white" id="darkSyncTotal">500,000원</strong></span>
                         </div>
-                        <textarea id="quoteDetailText" class="hidden"></textarea>
-                    </form>
+
+                        <!-- Bottom Summary Bar (Graphite Charcoal) -->
+                        <div class="bg-graphite text-white p-6 sm:p-8 space-y-4">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-white/15 pb-4">
+                                <div><span class="text-white/65 block">평면도 (<span id="receiptFloorQty">1</span>장)</span><strong id="receiptFloorCost">10,000원</strong></div>
+                                <div><span class="text-white/65 block">입면도 (<span id="receiptElevQty">2</span>장)</span><strong id="receiptElevCost">30,000원</strong></div>
+                                <div><span class="text-white/65 block">그 외 (<span id="receiptExtraQty">2</span>장)</span><strong id="receiptExtraCost">10,000원</strong></div>
+                                <div><span class="text-white/65 block">3D (<span id="receipt3DArea">30</span>평)</span><strong id="receipt3DCost">450,000원</strong></div>
+                            </div>
+                            <div id="overAreaNotice" class="hidden text-xs text-white/85 bg-white/10 px-3 py-1.5 rounded flex justify-between">
+                                <span>30평 초과 평면도 면적 비례 산정 포함</span>
+                                <span id="overAreaCost">+0원</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs text-white/70 block" id="receiptAreaBadge">30평 (약 99㎡) · 부가세 별도 예상 금액</span>
+                                    <div class="flex items-baseline gap-1 mt-0.5">
+                                        <strong id="receiptTotalCost" class="font-display text-3xl sm:text-4xl font-semibold">500,000</strong>
+                                        <span class="text-sm">원</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="copyQuoteSummary()" class="h-11 px-4 rounded-lg border border-white/25 text-white text-xs font-semibold hover:bg-white/10 transition whitespace-nowrap">
+                                        견적 복사
+                                    </button>
+                                    <button type="button" onclick="applyQuoteToForm()" class="h-11 px-5 rounded-lg bg-white text-graphite text-xs font-bold hover:bg-limestone transition whitespace-nowrap">
+                                        이 견적으로 문의하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 7: STICKY-LEFT 2-COL FAQ (sec-bg #f6f5f2 matching livartuiwang.com) -->
-        <section id="faq" class="sec sec-bg">
+        <!-- SECTION 5: 작업 진행 절차 (4-Step Bronze-Rule Cards) -->
+        <section id="process" class="bg-paper py-16 sm:py-24 border-b border-hairline">
             <div class="wrap">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
-                        <span class="eyebrow">FAQ</span>
-                        <h2 class="text-[28px] sm:text-[38px] font-extrabold tracking-[-1.2px] leading-[1.25] text-ink">
-                            자주 묻는 질문
-                        </h2>
-                        <p class="text-[15px] text-muted leading-relaxed">
-                            더 궁금한 사항은 스레드 또는 인스타그램 <strong class="text-ink">@ardent_designer</strong> DM으로 편하게 남겨주세요.
-                        </p>
-                        <button type="button" onclick="copyHandle('@ardent_designer')" class="btn btn-line !h-12 text-sm">
-                            @ardent_designer 복사하기
-                        </button>
-                    </div>
-
-                    <div class="lg:col-span-8 border-t-2 border-ink">
-                        <details class="faq-item border-b border-hairline" open>
-                            <summary class="py-5 px-1 flex items-center justify-between gap-4 text-[17.5px] font-extrabold text-ink">
-                                <span>현장 도면이 없고 손스케치만 있는데도 의뢰가 가능한가요?</span>
-                                <span class="faq-plus"></span>
-                            </summary>
-                            <div class="pb-5 px-1 text-[15px] text-ink2 leading-[1.75]">
-                                네, 가능합니다. 가로·세로·천장고 등 실측 치수가 적힌 손스케치 사진과 원하시는 분위기의 레퍼런스 이미지만 보내주셔도 AutoCAD 정밀 평면도와 3D 모델링을 작업해드립니다.
-                            </div>
-                        </details>
-                        <details class="faq-item border-b border-hairline">
-                            <summary class="py-5 px-1 flex items-center justify-between gap-4 text-[17.5px] font-extrabold text-ink">
-                                <span>3D 모델링 평당 15,000원에는 렌더링 컷이 몇 장 포함되나요?</span>
-                                <span class="faq-plus"></span>
-                            </summary>
-                            <div class="pb-5 px-1 text-[15px] text-ink2 leading-[1.75]">
-                                클라이언트 미팅에 바로 활용하실 수 있도록 원하시는 앵글과 구도로 고화질 렌더링 이미지 최대 10컷 이내를 기본 제공하고 있습니다.
-                            </div>
-                        </details>
-                        <details class="faq-item border-b border-hairline">
-                            <summary class="py-5 px-1 flex items-center justify-between gap-4 text-[17.5px] font-extrabold text-ink">
-                                <span>인테리어 업체 정기 외주나 건별 협업도 진행하시나요?</span>
-                                <span class="faq-plus"></span>
-                            </summary>
-                            <div class="pb-5 px-1 text-[15px] text-ink2 leading-[1.75]">
-                                네, 단발성 프로젝트 외주부터 인테리어 업체의 정기 설계 파트너십까지 모두 환영합니다. 일정에 맞춰 빠르게 소통하며 피드백을 반영합니다.
-                            </div>
-                        </details>
-                        <details class="faq-item border-b border-hairline">
-                            <summary class="py-5 px-1 flex items-center justify-between gap-4 text-[17.5px] font-extrabold text-ink">
-                                <span>캐드 평면도 외에 천장·전기·설비·상세도만 따로 신청할 수 있나요?</span>
-                                <span class="faq-plus"></span>
-                            </summary>
-                            <div class="pb-5 px-1 text-[15px] text-ink2 leading-[1.75]">
-                                가능합니다. 평면도(10,000원), 입면도(15,000원) 외에도 천장도·전기/조명도·설비도·가구 상세도는 장당 5,000원 정찰제로 필요한 도면만 선택 의뢰하실 수 있습니다.
-                            </div>
-                        </details>
-                        <details class="faq-item border-b border-hairline">
-                            <summary class="py-5 px-1 flex items-center justify-between gap-4 text-[17.5px] font-extrabold text-ink">
-                                <span>납품 파일 형식은 어떻게 전달받나요?</span>
-                                <span class="faq-plus"></span>
-                            </summary>
-                            <div class="pb-5 px-1 text-[15px] text-ink2 leading-[1.75]">
-                                2D CAD 도면은 현장에서 바로 열람·출력 가능한 PDF 및 DWG 파일로, 3D 모델링은 고해상도 JPG/PNG 이미지 파일로 전달드립니다.
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 8: CONSULTING CTA BAND (.cta matching livartuiwang.com) -->
-        <section class="sec-bg border-t border-hairline py-20">
-            <div class="wrap flex flex-col md:flex-row md:items-center justify-between gap-8">
-                <div>
-                    <span class="eyebrow mb-2">CONSULTING</span>
-                    <h2 class="text-[26px] sm:text-[36px] font-extrabold tracking-[-1.2px] leading-[1.28] text-ink">
-                        우리 현장에 맞는 도면과 3D,<br>
-                        ARDENT와 바로 시작해보세요
+                <div class="max-w-2xl mb-12">
+                    <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronzeDark block mb-2">WORKFLOW</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-graphite">
+                        설계 · 3D 외주 진행 절차
                     </h2>
-                    <p class="text-[16px] text-muted mt-3">
-                        평수와 참고 사진만 보내주시면 빠르고 정확한 일정과 견적을 안내해 드립니다.
+                    <p class="text-xs sm:text-sm text-slateink mt-2">
+                        문의 접수부터 최종 도면 및 3D 이미지 납품까지 4단계로 투명하게 진행됩니다.
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-3 shrink-0">
-                    <a href="#quick-estimate" class="btn btn-dark">견적 문의하기</a>
-                    <button type="button" onclick="copyHandle('@ardent_designer')" class="btn btn-line">@ardent_designer</button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white border border-hairline border-t-2 border-t-bronze rounded-xl p-6 space-y-3">
+                        <span class="font-display text-3xl font-semibold text-bronze block">01</span>
+                        <h3 class="text-base font-extrabold text-graphite">자료 접수 및 범위 협의</h3>
+                        <p class="text-xs sm:text-[13.5px] text-slateink leading-relaxed">
+                            현장 실측 치수, 손스케치, 레퍼런스 이미지 및 필요 도면 장수·희망 일정을 전달받아 작업 범위와 단가를 확정합니다.
+                        </p>
+                    </div>
+                    <div class="bg-white border border-hairline border-t-2 border-t-bronze rounded-xl p-6 space-y-3">
+                        <span class="font-display text-3xl font-semibold text-bronze block">02</span>
+                        <h3 class="text-base font-extrabold text-graphite">2D CAD 작도 및 1차 검수</h3>
+                        <p class="text-xs sm:text-[13.5px] text-slateink leading-relaxed">
+                            실측 규격과 동선에 맞춰 AutoCAD 평면도·입면도·세부 도면을 작도하고 1차 확인을 거칩니다.
+                        </p>
+                    </div>
+                    <div class="bg-white border border-hairline border-t-2 border-t-bronze rounded-xl p-6 space-y-3">
+                        <span class="font-display text-3xl font-semibold text-bronze block">03</span>
+                        <h3 class="text-base font-extrabold text-graphite">SketchUp 3D 모델링</h3>
+                        <p class="text-xs sm:text-[13.5px] text-slateink leading-relaxed">
+                            확정된 평면을 기준으로 3D 공간을 구축하고 마감재 텍스처·가구·간접 조명 연출을 적용합니다.
+                        </p>
+                    </div>
+                    <div class="bg-white border border-hairline border-t-2 border-t-bronze rounded-xl p-6 space-y-3">
+                        <span class="font-display text-3xl font-semibold text-bronze block">04</span>
+                        <h3 class="text-base font-extrabold text-graphite">피드백 반영 및 납품</h3>
+                        <p class="text-xs sm:text-[13.5px] text-slateink leading-relaxed">
+                            요청 구도 10컷 이내의 고해상도 3D 이미지(JPG/PNG)와 CAD 도면(DWG/PDF)을 최종 납품합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: 상담 및 견적 문의 (2-Col Light Editorial Card, PIPA Compliant Consent) -->
+        <section id="contact" class="bg-limestone py-16 sm:py-24 border-b border-hairline">
+            <div class="wrap">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                    <!-- Left Info (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronzeDark block mb-2">CONTACT &amp; INQUIRY</span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-graphite">
+                                설계 · 3D 외주 상담 문의
+                            </h2>
+                            <p class="text-sm text-slateink mt-3 leading-relaxed">
+                                인테리어 업체 정기 협업 및 건별 외주 문의를 편하게 남겨주세요. 본 페이지는 별도 서버에 개인정보를 저장하지 않으며, 작성 내용을 복사해 DM으로 바로 전달하실 수 있습니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-hairline rounded-2xl p-6 space-y-4">
+                            <span class="text-xs font-bold text-bronze block">THREADS / INSTAGRAM DM</span>
+                            <p class="text-lg font-extrabold text-graphite">@ardent_designer</p>
+                            <p class="text-xs text-slateink leading-relaxed">
+                                손스케치 사진, 현장 실측 메모, 참고 레퍼런스를 DM으로 함께 보내주시면 더욱 빠른 일정·단가 안내가 가능합니다.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button type="button" onclick="copyHandle('@ardent_designer')" class="flex-1 h-10 px-4 rounded-lg bg-graphite hover:bg-bronzeDark text-white text-xs font-bold transition whitespace-nowrap">
+                                    DM 아이디 복사
+                                </button>
+                                <button type="button" onclick="copyQuoteSummary()" class="h-10 px-4 rounded-lg border border-hairline bg-paper hover:bg-limestone text-graphite text-xs font-semibold transition whitespace-nowrap">
+                                    견적만 복사
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form (7 Cols, PIPA Art. 22 Unchecked Consent + Modal Link) -->
+                    <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl p-6 sm:p-8">
+                        <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-5">
+                            <div class="border-b border-hairline pb-4 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg font-extrabold text-graphite">프로젝트 상담서 작성 (DM 전달용)</h3>
+                                    <p class="text-xs text-slateink mt-0.5">전송 버튼 클릭 시 작성 내용이 클립보드에 복사됩니다.</p>
+                                </div>
+                                <span class="text-xs font-bold text-bronzeDark">예상 견적: <strong id="syncTotalBadge">500,000원</strong></span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="clientName" class="block text-xs font-bold text-graphite mb-1.5">성함 또는 업체명 <span class="text-bronze">*</span></label>
+                                    <input type="text" id="clientName" required placeholder="예: OO인테리어 김대표" class="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-graphite focus:outline-none focus:border-bronze">
+                                </div>
+                                <div>
+                                    <label for="clientPhone" class="block text-xs font-bold text-graphite mb-1.5">연락처 또는 SNS 아이디 <span class="text-bronze">*</span></label>
+                                    <input type="text" id="clientPhone" required placeholder="예: 010-0000-0000 또는 @아이디" class="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-graphite focus:outline-none focus:border-bronze">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="formAreaInput" class="block text-xs font-bold text-graphite mb-1.5">공간 평수 · 의뢰 범위</label>
+                                    <input type="text" id="formAreaInput" value="30평 · CAD+3D" class="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-graphite focus:outline-none focus:border-bronze">
+                                </div>
+                                <div>
+                                    <label for="spaceCategory" class="block text-xs font-bold text-graphite mb-1.5">공간 용도</label>
+                                    <select id="spaceCategory" class="w-full h-11 px-3.5 rounded-lg bg-paper border border-hairline text-sm text-graphite focus:outline-none focus:border-bronze">
+                                        <option value="카페 · 베이커리">카페 · 베이커리</option>
+                                        <option value="음식점 · 상업공간">음식점 · 상업공간</option>
+                                        <option value="오피스 · 라운지">오피스 · 라운지</option>
+                                        <option value="주거공간 (아파트·주택)">주거공간 (아파트·주택)</option>
+                                        <option value="숙박 · 게스트하우스">숙박 · 게스트하우스</option>
+                                        <option value="기타 공간">기타 공간</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="quoteDetailText" class="block text-xs font-bold text-graphite mb-1.5">자동 연동 견적 내역 및 상세 요청사항</label>
+                                <textarea id="quoteDetailText" rows="5" class="w-full p-3.5 rounded-lg bg-paper border border-hairline text-xs sm:text-sm text-graphite leading-relaxed focus:outline-none focus:border-bronze"></textarea>
+                            </div>
+
+                            <!-- PIPA Compliant Unchecked Consent Checkbox -->
+                            <div class="p-4 rounded-xl bg-paper border border-hairline space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <label for="privacyConsent" class="inline-flex items-start gap-2.5 text-xs text-graphite cursor-pointer">
+                                        <input type="checkbox" id="privacyConsent" required class="mt-0.5 w-4 h-4 accent-bronzeDark cursor-pointer">
+                                        <span><strong>[필수]</strong> 개인정보 수집·이용 안내에 동의합니다. (로컬 복사 방식, 서버 저장 없음)</span>
+                                    </label>
+                                    <button type="button" onclick="openLegalModal('privacyModal')" class="text-[11px] font-bold text-bronzeDark underline underline-offset-2 hover:text-graphite">
+                                        전문 보기
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full h-12 rounded-lg bg-graphite hover:bg-bronzeDark text-white text-sm font-bold transition whitespace-nowrap">
+                                상담서 내용 복사하기 (DM 발송용)
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: 자주 묻는 질문 (Centered Single-Column Accordion) -->
+        <section id="faq" class="bg-paper py-16 sm:py-24">
+            <div class="wrap max-w-3xl">
+                <div class="text-center mb-10">
+                    <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronzeDark block mb-2">FAQ</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-graphite">
+                        자주 묻는 질문
+                    </h2>
+                </div>
+
+                <div class="border-t-2 border-graphite">
+                    <details class="faq-item border-b border-hairline" open>
+                        <summary class="py-5 flex items-center justify-between gap-4 text-base sm:text-[17px] font-bold text-graphite">
+                            <span>현장 도면 없이 손스케치와 실측 메모만으로도 의뢰할 수 있나요?</span>
+                            <span class="faq-plus"></span>
+                        </summary>
+                        <div class="pb-5 text-sm text-slateink leading-relaxed">
+                            네, 가능합니다. 가로·세로·천장고 치수가 기재된 손스케치와 참고 레퍼런스 이미지를 전달해 주시면 AutoCAD 정밀 도면과 3D 모델링으로 작업해 드립니다.
+                        </div>
+                    </details>
+                    <details class="faq-item border-b border-hairline">
+                        <summary class="py-5 flex items-center justify-between gap-4 text-base sm:text-[17px] font-bold text-graphite">
+                            <span>ARDENT는 현장 인테리어 시공도 함께 진행하나요?</span>
+                            <span class="faq-plus"></span>
+                        </summary>
+                        <div class="pb-5 text-sm text-slateink leading-relaxed">
+                            아니요, 본 서비스는 <strong>2D CAD 도면 설계 및 SketchUp 3D 모델링 외주 전문</strong>이며 현장 시공(철거·목공·설비 등)은 포함되지 않습니다. 인테리어 업체 및 디자이너를 위한 설계·시각화 협업에 집중합니다.
+                        </div>
+                    </details>
+                    <details class="faq-item border-b border-hairline">
+                        <summary class="py-5 flex items-center justify-between gap-4 text-base sm:text-[17px] font-bold text-graphite">
+                            <span>3D 모델링 평당 15,000원에 포함되는 렌더링 컷 수와 단가 기준은 어떻게 되나요?</span>
+                            <span class="faq-plus"></span>
+                        </summary>
+                        <div class="pb-5 text-sm text-slateink leading-relaxed">
+                            원하시는 앵글과 구도로 고화질 3D 렌더링 이미지 <strong>10컷 이내</strong>를 기본 제공합니다. 안내된 금액은 부가세(VAT) 별도 기준 기본 단가이며, 공간의 형태·복잡도·추가 수정 여부에 따라 사전 협의 후 최종 확정됩니다.
+                        </div>
+                    </details>
+                    <details class="faq-item border-b border-hairline">
+                        <summary class="py-5 flex items-center justify-between gap-4 text-base sm:text-[17px] font-bold text-graphite">
+                            <span>납품 파일 형식과 저작권·사용 범위는 어떻게 되나요?</span>
+                            <span class="faq-plus"></span>
+                        </summary>
+                        <div class="pb-5 text-sm text-slateink leading-relaxed">
+                            2D 도면은 DWG·PDF 형식으로, 3D 이미지는 고해상도 JPG/PNG 형식으로 납품됩니다. 최종 정산이 완료된 산출물은 의뢰하신 프로젝트의 제안·시공 목적 범위 내에서 자유롭게 활용하실 수 있습니다.
+                        </div>
+                    </details>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- DARK FOOTER (.ft #121416 matching livartuiwang.com) -->
-    <footer class="ft bg-footerbg text-[#9aa0a8] pt-16 pb-10 text-[14.5px]">
+    <!-- FOOTER (ARDENT Graphite Charcoal + Legal Disclosure Modals) -->
+    <footer class="bg-graphite text-white/75 py-14 text-xs">
         <div class="wrap">
-            <div class="flex flex-col lg:flex-row justify-between gap-12 pb-10 border-b border-[#26292d]">
-                <div class="space-y-3 max-w-xs">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-2.5 text-white">
                         <svg class="w-8 h-7 text-white" aria-hidden="true"><use href="#ardent-monogram"/></svg>
-                        <span class="font-extrabold tracking-[0.14em] text-base">ARDENT</span>
-                        <span class="pl-2.5 border-l border-[#3a3e44] text-sm font-extrabold">인테리어 설계 · 3D</span>
+                        <span class="font-display text-lg font-semibold tracking-[0.2em]">ARDENT</span>
                     </div>
-                    <p class="text-xs leading-relaxed">
+                    <p class="leading-relaxed text-white/65">
                         인테리어, 디자인을 더하다. DESIGN BEYOND SPACE.<br>
-                        CAD 실시설계 도면 및 SketchUp 3D 모델링 전문 파트너
+                        2D CAD 도면 설계 · SketchUp 3D 모델링 외주 스튜디오 (현장 시공 제외)
                     </p>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-10 lg:gap-16">
-                    <div class="space-y-2">
-                        <h4 class="text-white font-bold mb-3">메뉴</h4>
-                        <a href="#about" class="block hover:text-white transition">회사소개</a>
-                        <a href="#before-after" class="block hover:text-white transition">비포 &amp; 애프터</a>
-                        <a href="#portfolio" class="block hover:text-white transition">포트폴리오</a>
-                        <a href="#pricing" class="block hover:text-white transition">단가 · 자동견적</a>
-                        <a href="#process" class="block hover:text-white transition">진행절차</a>
-                    </div>
-                    <div class="space-y-2">
-                        <h4 class="text-white font-bold mb-3">공식 단가</h4>
-                        <p>캐드 평면도 10,000원</p>
-                        <p>캐드 입면도 15,000원</p>
-                        <p>그 외 도면 5,000원</p>
-                        <p>3D 모델링 평당 15,000원</p>
-                    </div>
-                    <div class="space-y-2 col-span-2 sm:col-span-1">
-                        <h4 class="text-white font-bold mb-3">상담</h4>
-                        <button type="button" onclick="copyHandle('@ardent_designer')" class="text-white text-[20px] font-black tracking-tight hover:opacity-75 transition block">
-                            @ardent_designer
-                        </button>
-                        <button type="button" onclick="copyQuoteSummary()" class="text-[#9aa0a8] hover:text-white transition block text-left">
-                            견적 내역 복사 &#8594;
-                        </button>
-                        <a href="#quick-estimate" class="text-[#9aa0a8] hover:text-white transition block">
-                            간편 견적 문의 &#8594;
-                        </a>
-                    </div>
+                <div class="md:col-span-4 space-y-1.5">
+                    <h4 class="text-white font-bold mb-2">사업자 및 서비스 고지</h4>
+                    <p>상호: ARDENT INTERIOR DESIGN (아덴트 인테리어 디자인)</p>
+                    <p>사업자등록번호: [공개 전 사업자번호 기입] · 대표: [대표자명 기입]</p>
+                    <p>문의 채널: Threads / Instagram @ardent_designer</p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2">
+                    <h4 class="text-white font-bold mb-2">법적 안내</h4>
+                    <button type="button" onclick="openLegalModal('privacyModal')" class="block text-white/80 hover:text-white underline underline-offset-4 transition">
+                        개인정보처리방침
+                    </button>
+                    <button type="button" onclick="openLegalModal('termsModal')" class="block text-white/80 hover:text-white underline underline-offset-4 transition">
+                        이용안내 및 저작권·면책 고지
+                    </button>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-[#7a8088]">
-                <p>ARDENT INTERIOR DESIGN · CAD 도면 &amp; SketchUp 3D 모델링 외주</p>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-white/50">
+                <p>본 사이트 내 비포·애프터 비교 이미지는 안내용 예시 샘플이며, 실제 작업물 포트폴리오는 4건의 실제 3D 시안입니다.</p>
                 <p>&copy; 2026 ARDENT INTERIOR DESIGN. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- MOBILE FLOATING ACTION BAR (.fab) -->
-    <div class="fab">
-        <button type="button" onclick="copyHandle('@ardent_designer')" class="w-[50px] h-[50px] rounded-full bg-[#fee500] text-ink font-extrabold text-[11px] shadow-lg flex items-center justify-center" aria-label="DM 아이디 복사">
-            DM
+    <!-- MOBILE QUICK ACTION BAR (Neutral ARDENT Palette) -->
+    <div class="mobile-fab">
+        <button type="button" onclick="copyHandle('@ardent_designer')" class="h-11 px-4 rounded-full bg-bronze text-white font-bold text-xs shadow-lg" aria-label="DM 아이디 복사">
+            DM 복사
         </button>
-        <a href="#quick-estimate" class="w-[50px] h-[50px] rounded-full bg-ink text-white font-extrabold text-[11px] shadow-lg flex items-center justify-center" aria-label="견적 문의로 이동">
-            견적
+        <a href="#contact" class="h-11 px-4 rounded-full bg-graphite text-white font-bold text-xs shadow-lg flex items-center" aria-label="견적 문의">
+            견적 문의
         </a>
     </div>
 
-    <!-- PORTFOLIO DETAIL MODAL (3D View <-> 2D CAD View, Sticky Header + Inner Scroll for Mobile) -->
-    <div id="portfolioModal" onclick="if (event.target === this) closePortfolioModal()" class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-        <div class="bg-white rounded-[12px] max-w-4xl w-full max-h-[calc(100dvh-24px)] sm:max-h-[90dvh] border border-hairline shadow-2xl overflow-hidden flex flex-col text-ink">
-            <div class="shrink-0 flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 bg-stonebg border-b border-hairline">
+    <!-- PORTFOLIO DETAIL MODAL (Mobile-safe Pinned Header + Internal Scroll) -->
+    <div id="portfolioModal" onclick="if (event.target === this) closeModal('portfolioModal')" class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[calc(100dvh-24px)] sm:max-h-[90dvh] border border-hairline shadow-2xl overflow-hidden flex flex-col text-graphite">
+            <div class="shrink-0 flex items-center justify-between px-5 sm:px-6 py-3.5 bg-limestone border-b border-hairline">
                 <div class="flex items-center gap-2.5">
-                    <span id="modalCategoryBadge" class="text-xs font-bold px-3 py-1 rounded-[4px] bg-white border border-hairline">카테고리</span>
-                    <span id="modalAreaBadge" class="text-xs font-semibold text-muted">00평형</span>
+                    <span id="modalCategoryBadge" class="text-xs font-bold px-3 py-1 rounded bg-white border border-hairline">카테고리</span>
+                    <span id="modalAreaBadge" class="text-xs font-semibold text-slateink">00평형</span>
                 </div>
-                <button type="button" onclick="closePortfolioModal()" class="w-9 h-9 rounded-[6px] bg-white border border-hairline hover:bg-ink hover:text-white flex items-center justify-center transition" aria-label="모달 닫기">
+                <button type="button" onclick="closeModal('portfolioModal')" class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-graphite hover:text-white flex items-center justify-center transition" aria-label="모달 닫기">
                     &#10005;
                 </button>
             </div>
@@ -1207,52 +950,83 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold">프로젝트 타이틀</h3>
-                        <p id="modalSubtitle" class="text-xs text-muted mt-1">프로젝트 한줄 설명</p>
+                        <p id="modalSubtitle" class="text-xs text-slateink mt-1">프로젝트 설명</p>
                     </div>
-                    <div class="inline-flex p-1 rounded-[6px] bg-stonebg border border-hairline self-start">
-                        <button type="button" id="btnView3D" onclick="switchModalView('3d')" class="px-4 py-2 rounded-[4px] text-xs font-bold bg-ink text-white transition">3D 모델링 뷰</button>
-                        <button type="button" id="btnViewCAD" onclick="switchModalView('cad')" class="px-4 py-2 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition">2D CAD 도면 뷰</button>
+                    <div class="inline-flex p-1 rounded-lg bg-limestone border border-hairline self-start">
+                        <button type="button" id="btnView3D" onclick="switchModalView('3d')" class="px-4 py-2 rounded-md text-xs font-bold bg-graphite text-white transition">실제 3D 뷰</button>
+                        <button type="button" id="btnViewCAD" onclick="switchModalView('cad')" class="px-4 py-2 rounded-md text-xs font-semibold text-slateink hover:text-graphite transition">참고 평면 예시</button>
                     </div>
                 </div>
 
-                <div class="relative rounded-[10px] overflow-hidden aspect-[16/9] border border-hairline bg-stonebg">
+                <div class="relative rounded-xl overflow-hidden aspect-[16/9] border border-hairline bg-limestone">
                     <div id="modal3DView" class="w-full h-full">
-                        <img id="modalImage" src="" alt="Project 3D View" class="w-full h-full object-cover">
+                        <img id="modalImage" src="" alt="ARDENT 실제 3D 모델링 작업물" class="w-full h-full object-cover">
                     </div>
-                    <div id="modalCADView" class="hidden w-full h-full bg-[#faf9f7] flex items-center justify-center p-6" style="background-image: linear-gradient(rgba(23,25,28,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(23,25,28,0.06) 1px, transparent 1px); background-size: 26px 26px;">
+                    <div id="modalCADView" class="hidden w-full h-full bg-paper flex items-center justify-center p-6" style="background-image: linear-gradient(rgba(37,39,38,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37,39,38,0.06) 1px, transparent 1px); background-size: 26px 26px;">
                         <div id="modalCADSvgContainer" class="w-full h-full flex items-center justify-center"></div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-stonebg p-5 rounded-[8px] border border-hairline">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-paper p-5 rounded-xl border border-hairline">
                     <div>
-                        <span class="text-[11px] font-bold text-eyebrow block">설계 포인트</span>
-                        <p id="modalDescription" class="text-xs sm:text-sm font-medium text-ink mt-1 leading-relaxed"></p>
+                        <span class="text-[11px] font-bold text-bronze block">모델링 · 설계 포인트</span>
+                        <p id="modalDescription" class="text-xs sm:text-sm font-medium text-graphite mt-1 leading-relaxed"></p>
                     </div>
                     <div>
-                        <span class="text-[11px] font-bold text-eyebrow block">납품 구성</span>
-                        <p id="modalScope" class="text-xs sm:text-sm font-medium text-ink mt-1"></p>
+                        <span class="text-[11px] font-bold text-bronze block">기준 도면 · 3D 구성</span>
+                        <p id="modalScope" class="text-xs sm:text-sm font-medium text-graphite mt-1"></p>
                     </div>
-                    <div class="bg-white p-4 rounded-[6px] border border-hairline flex flex-col justify-between">
-                        <span class="text-[11px] font-bold text-muted">ARDENT 정찰제 기준</span>
-                        <strong id="modalEstPrice" class="text-xl font-extrabold text-ink mt-1 block">000,000원</strong>
-                        <span class="text-[11px] text-muted">도면 + 3D 10컷 이내</span>
+                    <div class="bg-white p-4 rounded-lg border border-hairline flex flex-col justify-between">
+                        <span class="text-[11px] font-bold text-slateink">기준 단가 산정 시 (VAT 별도)</span>
+                        <strong id="modalEstPrice" class="font-display text-2xl font-semibold text-graphite mt-1 block">000,000원</strong>
+                        <span class="text-[11px] text-slateink">도면 + 3D 10컷 이내 기준</span>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-end gap-3">
-                    <button type="button" onclick="closePortfolioModal()" class="btn btn-line !h-11 text-xs">닫기</button>
-                    <button type="button" id="modalQuoteBtn" class="btn btn-dark !h-11 text-xs">이 구성으로 견적 계산하기</button>
+                    <button type="button" onclick="closeModal('portfolioModal')" class="h-10 px-5 rounded-lg border border-hairline text-xs font-bold text-graphite hover:bg-limestone transition">닫기</button>
+                    <button type="button" id="modalQuoteBtn" class="h-10 px-5 rounded-lg bg-graphite text-white text-xs font-bold hover:bg-bronzeDark transition">이 구성으로 견적 계산하기</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- TOAST -->
+    <!-- PRIVACY POLICY MODAL (PIPA Compliance) -->
+    <div id="privacyModal" onclick="if (event.target === this) closeModal('privacyModal')" class="fixed inset-0 z-[75] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-xl max-w-xl w-full max-h-[calc(100dvh-24px)] border border-hairline shadow-2xl overflow-hidden flex flex-col text-graphite">
+            <div class="shrink-0 flex items-center justify-between px-5 py-3.5 bg-limestone border-b border-hairline">
+                <h3 class="text-sm font-extrabold">개인정보 수집·이용 안내 및 처리방침</h3>
+                <button type="button" onclick="closeModal('privacyModal')" class="w-8 h-8 rounded-lg bg-white border border-hairline flex items-center justify-center" aria-label="개인정보처리방침 닫기">&#10005;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4 text-xs sm:text-[13px] text-slateink leading-relaxed">
+                <p><strong class="text-graphite">1. 개인정보 처리 방식 안내</strong><br>본 웹사이트는 정적 웹페이지로서 입력하신 성함(업체명), 연락처(SNS 아이디), 평수 등 어떠한 정보도 웹사이트 서버나 데이터베이스에 자동 저장·전송하지 않습니다. '상담서 내용 복사하기' 버튼을 누르시면 사용자 기기의 클립보드에만 복사되며, 이후 Threads 또는 Instagram DM으로 직접 전송하시는 경우에 한해 상담 목적으로만 활용됩니다.</p>
+                <p><strong class="text-graphite">2. 수집 항목 및 이용 목적 (DM 접수 시)</strong><br>• 수집 항목: 성함(업체명), 연락처 또는 SNS 아이디, 의뢰 공간 평수·용도·첨부 자료<br>• 이용 목적: CAD 도면 및 3D 모델링 외주 견적 산정, 일정 조율, 작업물 납품</p>
+                <p><strong class="text-graphite">3. 보유 및 이용 기간</strong><br>상담 종료 후 별도 계약이 체결되지 않은 상담 자료는 요청 시 즉시 파기하며, 계약 진행 건은 관련 법령 및 정산·납품 관리 기간 동안 안전하게 보관 후 파기합니다.</p>
+                <p><strong class="text-graphite">4. 동의 거부 권리</strong><br>이용자는 개인정보 수집·이용 동의를 거부할 권리가 있으며, 동의를 거부하실 경우 온라인 상담서 자동 복사 기능 이용이 제한될 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TERMS & COPYRIGHT MODAL -->
+    <div id="termsModal" onclick="if (event.target === this) closeModal('termsModal')" class="fixed inset-0 z-[75] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-xl max-w-xl w-full max-h-[calc(100dvh-24px)] border border-hairline shadow-2xl overflow-hidden flex flex-col text-graphite">
+            <div class="shrink-0 flex items-center justify-between px-5 py-3.5 bg-limestone border-b border-hairline">
+                <h3 class="text-sm font-extrabold">이용안내 및 저작권·면책 고지</h3>
+                <button type="button" onclick="closeModal('termsModal')" class="w-8 h-8 rounded-lg bg-white border border-hairline flex items-center justify-center" aria-label="이용안내 닫기">&#10005;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4 text-xs sm:text-[13px] text-slateink leading-relaxed">
+                <p><strong class="text-graphite">1. 서비스 범위 고지 (설계·시각화 외주 전문)</strong><br>ARDENT INTERIOR DESIGN은 2D CAD 도면 작도 및 SketchUp 3D 모델링 시각화 지원 서비스를 제공하며, 현장 인테리어 시공(공사)을 직접 수행하지 않습니다.</p>
+                <p><strong class="text-graphite">2. 샘플 이미지 및 견적 시뮬레이터 면책</strong><br>• 비포 &amp; 애프터 섹션의 거실·주방 비교 이미지는 기능 안내를 위한 예시 샘플입니다.<br>• 자동 견적 시뮬레이터의 금액은 부가세(VAT) 별도 기준 참고용 산정치이며, 실제 계약 금액은 도면 복잡도·면적·수정 횟수에 따라 사전 협의 후 확정됩니다.</p>
+                <p><strong class="text-graphite">3. 지식재산권 및 저작권</strong><br>본 사이트에 수록된 ARDENT 공식 로고(`AD` 모노그램), 실제 3D 포트폴리오 이미지 및 도면 데이터의 저작권은 ARDENT INTERIOR DESIGN에 있으며, 무단 복제·상업적 도용을 금합니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
     <div id="toastBox" class="fixed bottom-6 right-6 z-[80] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-ink text-white px-5 py-4 rounded-[8px] shadow-2xl border border-white/15 max-w-md">
+        <div class="bg-graphite text-white px-5 py-4 rounded-xl shadow-2xl border border-white/15 max-w-md">
             <h5 id="toastTitle" class="text-xs font-extrabold">알림</h5>
-            <p id="toastMessage" class="text-xs text-white/80 mt-0.5 leading-relaxed"></p>
+            <p id="toastMessage" class="text-xs text-white/85 mt-0.5 leading-relaxed"></p>
         </div>
     </div>
 
@@ -1268,6 +1042,7 @@
             }
         };
 
+        // ONLY 4 Verified Real ARDENT 3D Works (Zero external unverified stock images)
         const portfolioProjects = [
             {
                 id: 1,
@@ -1280,7 +1055,7 @@
                 estPrice: '310,000원',
                 floorQty: 1, elevQty: 2, extraQty: 0,
                 image: './images/portfolio-espresso.jpg',
-                description: '바리스타 제조 동선에 맞춰 에스프레소 머신·제빙기·하부 냉장고 간격을 정밀 CAD 도면으로 설계했습니다.'
+                description: '바리스타 제조 동선에 맞춰 에스프레소 머신·제빙기·하부 냉장고 간격을 정밀 CAD 도면으로 설계하고 다크 우드 텍스처로 구현한 실제 3D 작업물입니다.'
             },
             {
                 id: 2,
@@ -1293,7 +1068,7 @@
                 estPrice: '420,000원',
                 floorQty: 1, elevQty: 3, extraQty: 1,
                 image: './images/portfolio-lavender.jpg',
-                description: '브랜드 시그니처 컬러와 원목 템바보드 허리몰딩 조화를 3D 모델링으로 사전 검증했습니다.'
+                description: '브랜드 시그니처 컬러와 원목 템바보드 허리몰딩, 간접 조명 밸런스를 3D 모델링으로 사전 검증한 실제 작업물입니다.'
             },
             {
                 id: 5,
@@ -1306,7 +1081,7 @@
                 estPrice: '700,000원',
                 floorQty: 1, elevQty: 3, extraQty: 2,
                 image: './images/portfolio-izakaya.jpg',
-                description: '다크 우드 서까래 루버와 목재 파티션으로 구획된 4인 테이블 배치를 정교하게 구현했습니다.'
+                description: '다크 우드 서까래 루버와 목재 파티션으로 구획된 4인 테이블 배치를 정교하게 구현한 실제 3D 모델링 사례입니다.'
             },
             {
                 id: 8,
@@ -1319,63 +1094,11 @@
                 estPrice: '285,000원',
                 floorQty: 1, elevQty: 2, extraQty: 1,
                 image: './images/portfolio-bunkbed.jpg',
-                description: '한정된 객실에 4인이 쾌적하게 머물 수 있도록 양측 매립형 2층 침대와 중앙 수납장을 맞춤 설계했습니다.'
-            },
-            {
-                id: 3,
-                category: 'cafe',
-                categoryLabel: '카페 · 베이커리',
-                title: '아치 부스 & 플랜테리어 브런치 라운지',
-                subtitle: '아치형 프라이빗 좌석 및 중앙 대형 플랜테리어 바 테이블',
-                area: 35,
-                scope: 'CAD 평면도 1장 + 입면도 3장 + 가구상세도 2장 + 3D 모델링',
-                estPrice: '590,000원',
-                floorQty: 1, elevQty: 3, extraQty: 2,
-                image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80',
-                description: '중앙 조경 바 테이블과 벽면 우드 아치 프레임 부스석으로 개방감과 아늑함을 동시에 살렸습니다.'
-            },
-            {
-                id: 4,
-                category: 'private',
-                categoryLabel: '프라이빗 · VIP룸',
-                title: '모던 아치 게이트 프라이빗 라운지',
-                subtitle: '연속 아치 구조물 및 간접 라인조명 조도 설계',
-                area: 60,
-                scope: 'CAD 전체 도면 세트 (평면·입면·천장·조명) + 3D 모델링 10컷',
-                estPrice: '1,005,000원',
-                floorQty: 1, elevQty: 4, extraQty: 3,
-                image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
-                description: '복도 아치 게이트웨이와 하부 간접 라인조명 조도를 정밀하게 시뮬레이션했습니다.'
-            },
-            {
-                id: 6,
-                category: 'residential',
-                categoryLabel: '주거 · 숙박공간',
-                title: '화이트 미니멀 하이엔드 거실 리모델링',
-                subtitle: '무문선 히든 도어, 매입 다운라이트 및 소파 레이아웃',
-                area: 34,
-                scope: 'CAD 평면도 1장 + 입면도 2장 + 천장조명도 1장 + 3D 모델링',
-                estPrice: '560,000원',
-                floorQty: 1, elevQty: 2, extraQty: 1,
-                image: './images/living-after.jpg',
-                description: '불필요한 몰딩을 제거한 미니멀 거실에 매입 조명과 우드 마루 조화를 3D로 시뮬레이션했습니다.'
-            },
-            {
-                id: 7,
-                category: 'residential',
-                categoryLabel: '주거 · 숙박공간',
-                title: '우드 & 화이트 주방 아일랜드 리모델링',
-                subtitle: 'ㄱ자 작업대 · 1,800mm 아일랜드 · 통로 1,050mm 동선 설계',
-                area: 32,
-                scope: 'CAD 평면도 1장 + 입면도 2장 + 가구상세도 1장 + 3D 모델링',
-                estPrice: '525,000원',
-                floorQty: 1, elevQty: 2, extraQty: 1,
-                image: './images/kitchen-after.jpg',
-                description: 'ㄱ자 주방과 중앙 아일랜드 식탁, 냉장고장의 동선 간격을 1,050mm로 쾌적하게 확보한 설계입니다.'
+                description: '한정된 객실에 4인이 쾌적하게 머물 수 있도록 양측 매립형 2층 침대와 중앙 수납장을 맞춤 설계한 실제 3D 작업물입니다.'
             }
         ];
 
-        // 1. Before & After Drag Slider + ResizeObserver Sync
+        // 1. Before & After Slider
         const baContainer = document.getElementById('baContainer');
         const baBeforeClip = document.getElementById('baBeforeClip');
         const baBeforeInner = document.getElementById('baBeforeInner');
@@ -1405,67 +1128,78 @@
             if (!pair) return;
             document.getElementById('baBeforeImg').src = pair.before;
             document.getElementById('baAfterImg').src = pair.after;
-
             const tLiving = document.getElementById('baTabLiving');
             const tKitchen = document.getElementById('baTabKitchen');
             if (space === 'living') {
-                tLiving.className = 'px-3 py-1.5 rounded-[4px] text-xs font-bold bg-ink text-white transition';
-                tKitchen.className = 'px-3 py-1.5 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition';
+                tLiving.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-graphite text-white transition';
+                tKitchen.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slateink hover:text-graphite transition';
             } else {
-                tKitchen.className = 'px-3 py-1.5 rounded-[4px] text-xs font-bold bg-ink text-white transition';
-                tLiving.className = 'px-3 py-1.5 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition';
+                tKitchen.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-graphite text-white transition';
+                tLiving.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slateink hover:text-graphite transition';
             }
             setBaRatio(50);
         }
 
-        // 2. Portfolio Grid & Filter
+        // 2. Portfolio 2x2 Grid & Pill Filters
         function renderPortfolio(filter = 'all') {
             const grid = document.getElementById('portfolioGrid');
             const filtered = filter === 'all' ? portfolioProjects : portfolioProjects.filter(p => p.category === filter);
             grid.innerHTML = filtered.map(item => `
-                <article onclick="openPortfolioModal(${item.id})" class="group cursor-pointer">
-                    <div class="aspect-[16/11] rounded-[10px] overflow-hidden bg-stonebg border border-hairline">
-                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
+                <article onclick="openPortfolioModal(${item.id})" class="group bg-white border border-hairline rounded-2xl overflow-hidden hover:border-bronze transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] overflow-hidden bg-limestone">
+                            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                        </div>
+                        <div class="p-5 sm:p-6">
+                            <div class="flex items-center justify-between text-xs font-bold text-bronze mb-1.5">
+                                <span>${item.categoryLabel}</span>
+                                <span>${item.area}평형</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-graphite group-hover:text-bronzeDark transition">${item.title}</h3>
+                            <p class="text-xs sm:text-[13px] text-slateink mt-1.5 leading-relaxed">${item.subtitle}</p>
+                        </div>
                     </div>
-                    <h3 class="text-[15.5px] font-bold text-ink mt-3 group-hover:underline underline-offset-4 line-clamp-1">${item.title}</h3>
-                    <p class="text-[13px] text-muted mt-0.5">${item.categoryLabel} · ${item.area}평형 · ${item.estPrice}</p>
+                    <div class="px-5 sm:px-6 py-3.5 bg-paper border-t border-hairline flex items-center justify-between text-xs">
+                        <span class="text-slateink">기준 단가 산정 (VAT 별도)</span>
+                        <strong class="font-bold text-graphite">${item.estPrice}</strong>
+                    </div>
                 </article>
             `).join('');
         }
 
-        document.querySelectorAll('.pf-tab').forEach(btn => {
+        document.querySelectorAll('.pf-pill').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.pf-tab').forEach(b => {
+                document.querySelectorAll('.pf-pill').forEach(b => {
                     b.setAttribute('aria-selected', 'false');
-                    b.className = 'pf-tab pb-3 text-[15.5px] font-semibold text-[#a3a099] hover:text-ink border-b-2 border-transparent -mb-px transition';
+                    b.className = 'pf-pill px-4 py-2 rounded-full text-xs font-semibold bg-limestone text-slateink hover:text-graphite border border-hairline transition';
                 });
                 btn.setAttribute('aria-selected', 'true');
-                btn.className = 'pf-tab pb-3 text-[15.5px] font-extrabold text-ink border-b-2 border-ink -mb-px transition';
+                btn.className = 'pf-pill px-4 py-2 rounded-full text-xs font-bold bg-graphite text-white transition';
                 renderPortfolio(btn.dataset.filter);
             });
         });
 
-        // 3. Portfolio Modal
+        // 3. Modals (Portfolio + Privacy + Terms)
         function generateBlueprintSVG(project) {
             return `
-                <svg class="w-full h-full max-w-2xl text-ink" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="40" y="35" width="520" height="240" stroke="#17191c" stroke-width="2.4"/>
-                    <rect x="46" y="41" width="508" height="228" stroke="#6b7078" stroke-width="0.9"/>
-                    <line x1="40" y1="22" x2="560" y2="22" stroke="#6b7078" stroke-width="1" stroke-dasharray="3 3"/>
-                    <text x="300" y="16" fill="#17191c" font-size="10" text-anchor="middle" font-family="monospace">${project.title} (${project.area} PY CAD PLAN)</text>
-                    <line x1="220" y1="41" x2="220" y2="180" stroke="#17191c" stroke-width="2"/>
-                    <line x1="390" y1="120" x2="390" y2="269" stroke="#17191c" stroke-width="2"/>
-                    <rect x="70" y="65" width="120" height="50" stroke="#17191c" stroke-width="1.3"/>
-                    <text x="130" y="94" fill="#17191c" font-size="9" text-anchor="middle" font-family="monospace">ZONE A / FIXTURE</text>
-                    <rect x="255" y="70" width="190" height="75" stroke="#17191c" stroke-width="1.3"/>
-                    <circle cx="300" cy="107" r="14" stroke="#6b7078" stroke-width="1.1" stroke-dasharray="2 2"/>
-                    <circle cx="400" cy="107" r="14" stroke="#6b7078" stroke-width="1.1" stroke-dasharray="2 2"/>
-                    <rect x="75" y="195" width="90" height="45" stroke="#17191c" stroke-width="1.1"/>
-                    <rect x="195" y="195" width="90" height="45" stroke="#17191c" stroke-width="1.1"/>
-                    <rect x="415" y="208" width="126" height="48" fill="#ffffff" stroke="#17191c" stroke-width="1"/>
+                <svg class="w-full h-full max-w-2xl text-graphite" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="40" y="35" width="520" height="240" stroke="#252726" stroke-width="2.4"/>
+                    <rect x="46" y="41" width="508" height="228" stroke="#7C6A58" stroke-width="0.9"/>
+                    <line x1="40" y1="22" x2="560" y2="22" stroke="#7C6A58" stroke-width="1" stroke-dasharray="3 3"/>
+                    <text x="300" y="16" fill="#252726" font-size="10" text-anchor="middle" font-family="monospace">${project.title} (${project.area} PY SAMPLE PLAN)</text>
+                    <line x1="220" y1="41" x2="220" y2="180" stroke="#252726" stroke-width="2"/>
+                    <line x1="390" y1="120" x2="390" y2="269" stroke="#252726" stroke-width="2"/>
+                    <rect x="70" y="65" width="120" height="50" stroke="#252726" stroke-width="1.3"/>
+                    <text x="130" y="94" fill="#252726" font-size="9" text-anchor="middle" font-family="monospace">ZONE A / FIXTURE</text>
+                    <rect x="255" y="70" width="190" height="75" stroke="#252726" stroke-width="1.3"/>
+                    <circle cx="300" cy="107" r="14" stroke="#7C6A58" stroke-width="1.1" stroke-dasharray="2 2"/>
+                    <circle cx="400" cy="107" r="14" stroke="#7C6A58" stroke-width="1.1" stroke-dasharray="2 2"/>
+                    <rect x="75" y="195" width="90" height="45" stroke="#252726" stroke-width="1.1"/>
+                    <rect x="195" y="195" width="90" height="45" stroke="#252726" stroke-width="1.1"/>
+                    <rect x="415" y="208" width="126" height="48" fill="#FAF9F6" stroke="#252726" stroke-width="1"/>
                     <use href="#ardent-monogram" x="421" y="214" width="32" height="28"/>
-                    <text x="494" y="229" fill="#17191c" font-size="8" text-anchor="middle" font-family="monospace" font-weight="bold">ARDENT DESIGN</text>
-                    <text x="494" y="243" fill="#6b7078" font-size="7.5" text-anchor="middle" font-family="monospace">SCALE 1:50 / ${project.area}PY</text>
+                    <text x="494" y="229" fill="#252726" font-size="8" text-anchor="middle" font-family="monospace" font-weight="bold">ARDENT DESIGN</text>
+                    <text x="494" y="243" fill="#7C6A58" font-size="7.5" text-anchor="middle" font-family="monospace">SCALE 1:50 / ${project.area}PY</text>
                 </svg>
             `;
         }
@@ -1490,9 +1224,9 @@
                 document.getElementById('extraCount').textContent = p.extraQty;
                 document.getElementById('include3D').checked = true;
                 updateQuote();
-                closePortfolioModal();
+                closeModal('portfolioModal');
                 document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
-                showToast('프로젝트 사양 연동 완료', `[${p.title}] 구성이 자동 견적기에 입력되었습니다.`);
+                showToast('사양 반영 완료', `[${p.title}] 구성이 자동 견적기에 입력되었습니다.`);
             };
             document.getElementById('portfolioModal').classList.remove('hidden');
             document.getElementById('portfolioModalBody').scrollTop = 0;
@@ -1506,25 +1240,35 @@
             const bcad = document.getElementById('btnViewCAD');
             if (mode === '3d') {
                 v3d.classList.remove('hidden'); vcad.classList.add('hidden');
-                b3d.className = 'px-4 py-2 rounded-[4px] text-xs font-bold bg-ink text-white transition';
-                bcad.className = 'px-4 py-2 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition';
+                b3d.className = 'px-4 py-2 rounded-md text-xs font-bold bg-graphite text-white transition';
+                bcad.className = 'px-4 py-2 rounded-md text-xs font-semibold text-slateink hover:text-graphite transition';
             } else {
                 v3d.classList.add('hidden'); vcad.classList.remove('hidden');
-                bcad.className = 'px-4 py-2 rounded-[4px] text-xs font-bold bg-ink text-white transition';
-                b3d.className = 'px-4 py-2 rounded-[4px] text-xs font-semibold text-muted hover:text-ink transition';
+                bcad.className = 'px-4 py-2 rounded-md text-xs font-bold bg-graphite text-white transition';
+                b3d.className = 'px-4 py-2 rounded-md text-xs font-semibold text-slateink hover:text-graphite transition';
             }
         }
-        function closePortfolioModal() {
-            document.getElementById('portfolioModal').classList.add('hidden');
+
+        function openLegalModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
             document.body.style.overflow = '';
         }
+
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !document.getElementById('portfolioModal').classList.contains('hidden')) {
-                closePortfolioModal();
+            if (e.key === 'Escape') {
+                ['portfolioModal', 'privacyModal', 'termsModal'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.classList.contains('hidden')) closeModal(id);
+                });
             }
         });
 
-        // 4. Live Quote Calculator
+        // 4. Quote Calculator
         function adjustCount(id, delta) {
             const el = document.getElementById(id);
             let cur = parseInt(el.textContent, 10) || 0;
@@ -1561,7 +1305,7 @@
             document.getElementById('areaDisplay').textContent = q.area;
             document.getElementById('sqmDisplay').textContent = q.sqm;
             document.getElementById('inlineAreaText').textContent = q.area;
-            document.getElementById('receiptAreaBadge').textContent = `${q.area}평 (약 ${q.sqm}㎡)`;
+            document.getElementById('receiptAreaBadge').textContent = `${q.area}평 (약 ${q.sqm}㎡) · 부가세 별도 예상 금액`;
             document.getElementById('receiptFloorQty').textContent = q.floorQty;
             document.getElementById('receiptFloorCost').textContent = q.baseFloorCost.toLocaleString('ko-KR') + '원';
             const overNotice = document.getElementById('overAreaNotice');
@@ -1576,30 +1320,25 @@
             document.getElementById('receipt3DArea').textContent = q.include3D ? q.area : 0;
             document.getElementById('receipt3DCost').textContent = q.modelingCost.toLocaleString('ko-KR') + '원';
             document.getElementById('receiptTotalCost').textContent = q.totalCost.toLocaleString('ko-KR');
-            document.getElementById('darkSyncTotal').textContent = q.totalCost.toLocaleString('ko-KR') + '원';
+            document.getElementById('syncTotalBadge').textContent = q.totalCost.toLocaleString('ko-KR') + '원 (VAT 별도)';
             document.getElementById('formAreaInput').value = `${q.area}평 · ${q.include3D ? 'CAD+3D' : 'CAD도면'}`;
             document.getElementById('quoteDetailText').value = [
-                `[ARDENT 자동 견적 내역]`,
+                `[ARDENT 예상 견적 내역 (VAT 별도)]`,
                 `• 공간 면적 : ${q.area}평 (약 ${q.sqm}㎡)`,
                 `• 캐드 평면도 : ${q.floorQty}장 (${q.totalFloorCost.toLocaleString('ko-KR')}원)`,
                 `• 캐드 입면도 : ${q.elevQty}장 (${q.elevCost.toLocaleString('ko-KR')}원)`,
                 `• 그 외 도면 : ${q.extraQty}장 (${q.extraCost.toLocaleString('ko-KR')}원)`,
                 `• 3D 모델링 : ${q.include3D ? `포함 (${q.modelingCost.toLocaleString('ko-KR')}원 / 10컷 이내)` : '미포함'}`,
-                `▶ 총 예상 견적 : ${q.totalCost.toLocaleString('ko-KR')}원`
+                `▶ 예상 합계 : ${q.totalCost.toLocaleString('ko-KR')}원 (현장 여건에 따라 협의 확정)`
             ].join('\n');
         }
         function applyQuoteToForm() {
             updateQuote();
-            document.getElementById('quick-estimate').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
             setTimeout(() => document.getElementById('clientName').focus(), 400);
-            showToast('간편 문의 연동 완료', '선택하신 견적 내역이 하단 간편 견적 문의에 반영되었습니다.');
+            showToast('상담서 연동 완료', '선택하신 견적 내역이 하단 상담서에 입력되었습니다.');
         }
 
-        // 5. Process Timeline Click + Clipboard + Mobile Menu + Header Scroll
-        function activateStep(el) {
-            document.querySelectorAll('.flow-step').forEach(s => s.classList.remove('is-on'));
-            el.classList.add('is-on');
-        }
         function toggleMobileMenu() {
             document.getElementById('mobileDrawer').classList.toggle('hidden');
         }
@@ -1620,21 +1359,28 @@
         }
         function copyQuoteSummary() {
             updateQuote();
-            copyTextToClipboard(document.getElementById('quoteDetailText').value, '견적 내역 복사 완료', '@ardent_designer DM 창에 바로 붙여넣어 문의하실 수 있습니다.');
+            copyTextToClipboard(document.getElementById('quoteDetailText').value, '견적 내역 복사 완료', '@ardent_designer DM 창에 붙여넣어 문의하실 수 있습니다.');
         }
         function copyHandle(handle) {
-            copyTextToClipboard(handle, '계정 아이디 복사 완료', `${handle} 계정이 복사되었습니다. DM으로 편하게 문의주세요.`);
+            copyTextToClipboard(handle, '계정 아이디 복사 완료', `${handle} 계정이 복사되었습니다. DM으로 편하게 문의해주세요.`);
         }
         function handleInquirySubmit(event) {
             event.preventDefault();
+            const consent = document.getElementById('privacyConsent');
+            if (!consent.checked) {
+                showToast('동의 필요', '개인정보 수집·이용 안내에 체크해주셔야 복사가 가능합니다.');
+                consent.focus();
+                return;
+            }
             const name = document.getElementById('clientName').value;
             const phone = document.getElementById('clientPhone').value;
             const areaNote = document.getElementById('formAreaInput').value;
+            const category = document.getElementById('spaceCategory').value;
             const qText = document.getElementById('quoteDetailText').value;
             copyTextToClipboard(
-                `[ARDENT 간편 견적 문의]\n• 의뢰인: ${name} (${phone})\n• 평수/유형: ${areaNote}\n\n${qText}`,
-                `${name}님, 문의 내용이 접수 및 복사되었습니다!`,
-                '@ardent_designer DM으로 붙여넣어 바로 상담하실 수 있습니다.'
+                `[ARDENT 설계·3D 상담 문의]\n• 의뢰인: ${name} (${phone})\n• 공간/유형: ${category} / ${areaNote}\n\n${qText}`,
+                `${name}님, 상담 내용이 복사되었습니다!`,
+                '@ardent_designer DM 창에 붙여넣어 전달하시면 상담이 접수됩니다.'
             );
         }
 
@@ -1652,18 +1398,14 @@
             }, 4200);
         }
 
-        function updateHeaderAndNav() {
-            const hd = document.getElementById('siteHeader');
-            if (window.scrollY > 12) hd.classList.add('is-scrolled');
-            else hd.classList.remove('is-scrolled');
-
+        function updateActiveNav() {
             const ids = ['about', 'before-after', 'portfolio', 'pricing', 'process', 'faq'];
             let active = 'about';
             for (const id of ids) {
                 const el = document.getElementById(id);
                 if (el && el.getBoundingClientRect().top <= 140) active = id;
             }
-            document.querySelectorAll('.hd-nav a').forEach(a => {
+            document.querySelectorAll('.nav-link').forEach(a => {
                 a.classList.toggle('is-active', a.dataset.nav === active);
             });
         }
@@ -1672,8 +1414,8 @@
             renderPortfolio('all');
             updateQuote();
             syncBaWidth();
-            updateHeaderAndNav();
-            window.addEventListener('scroll', updateHeaderAndNav, { passive: true });
+            updateActiveNav();
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
         });
     </script>
 </body>
